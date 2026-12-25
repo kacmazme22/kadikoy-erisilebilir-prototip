@@ -1,0 +1,1218 @@
+/* ==========================================================================
+   Kadıköy Belediyesi — Başkana Mesaj (Orijinal Stil + WCAG 2.1/2.2 AA Düzeltmeleri)
+   Mevcut kadikoy.bel.tr/tr/baskana-mesaj tasarım dili birebir korunmuştur;
+   yalnızca kontrast (#0094CF -> #00699A, placeholder -> #525C6B), odak,
+   klavye menüsü, anlamsal yapı ve 320px reflow hataları düzeltilmiştir.
+   ========================================================================== */
+
+:root {
+  --slate-dark: #111F28;    /* Kadıköy orijinal üst şerit & footer rengi */
+  --navy: #162B7B;          /* Kadıköy orijinal kurumsal lacivert (12.42:1 AAA) */
+  --cyan-accessible: #00699A; /* Orijinal #0094CF (3.42:1) yerine 6.02:1 AA+ */
+  --cyan-hover: #00527A;    /* 8.15:1 AAA */
+  --bg: #FFFFFF;            /* Kadıköy orijinal beyaz sayfa zemini */
+  --surface: #FFFFFF;
+  --text: #1F2937;          /* 14.6:1 AAA */
+  --muted: #525C6B;         /* 6.76:1 AA+ (placeholder & yardımcı metinler) */
+  --border: #94A3B8;        /* 3:1+ UI sınır kontrastı (WCAG 1.4.11) */
+  --card-border: #E5E7EB;
+  --tool-bg: #F3F4F6;
+  --error: #B91C1C;         /* #FFFFFF 6.47:1 | #FEF2F2 5.86:1 */
+  --error-bg: #FEF2F2;
+  --success: #166534;       /* #F0FDF4 6.79:1 */
+  --success-bg: #F0FDF4;
+  --focus-ring: #005A8D;
+  --focus-on-dark: #FBBF24;
+  --font-scale: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   GLOBAL GÖRÜNÜR ODAK HALKASI (WCAG 2.4.7 AA)
+   ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.top-bar :focus-visible,
+.site-footer :focus-visible,
+.demo-dock :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+/* ==========================================================================
+   1. SKIP-LINK (WCAG 2.4.1 A) — Çakışmasız üst şerit akışı
+   ========================================================================== */
+.skip-wrap {
+  height: 0;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.skip-wrap:focus-within,
+body.show-annotations .skip-wrap {
+  height: auto;
+  overflow: visible;
+  padding: 0.5rem 1.25rem;
+}
+
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  background: #FFFFFF;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 2px solid var(--focus-on-dark);
+}
+
+/* ==========================================================================
+   ÜST ŞERİT (Orijinal #111F28 Kadıköy Sosyal Medya & 444 55 22)
+   ========================================================================== */
+.top-bar {
+  background: var(--slate-dark);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+}
+
+.top-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.top-bar__social-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.top-bar__slogan {
+  color: #E5E7EB;
+  font-size: 0.9rem;
+}
+
+.top-bar__socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.top-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #FFFFFF;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.top-social-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.top-bar__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  min-height: 44px;
+  padding: 0 0.35rem;
+}
+
+.top-bar__phone:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   HEADER (Orijinal Logo + 8 Menü Öğesi + Atatürk İmzası)
+   ========================================================================== */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--card-border);
+  position: relative;
+  z-index: 50;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand img {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+
+.signature-wrap {
+  flex-shrink: 0;
+}
+
+.signature-wrap img {
+  display: block;
+  height: 50px;
+  width: auto;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  background: var(--navy);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.15rem;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-trigger,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.62rem;
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-trigger:hover,
+.nav-link:hover,
+.nav-trigger[aria-expanded="true"] {
+  border-bottom-color: var(--navy);
+  background: #F3F6FC;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 220px;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(17, 31, 40, 0.14);
+  z-index: 120;
+}
+
+.dropdown-menu[hidden] {
+  display: none;
+}
+
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   EKMEK KIRINTISI (BREADCRUMB)
+   ========================================================================== */
+.breadcrumb-bar {
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumb-list li + li::before {
+  content: "›";
+  margin-right: 0.35rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.breadcrumb-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--cyan-accessible);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.breadcrumb-list li[aria-current="page"] {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BAŞLIK & SAĞ ÜST ARAÇ ÇUBUĞU (Orijinal Kadıköy Yerleşimi)
+   ========================================================================== */
+.page-main {
+  padding: 1.75rem 0 3.5rem;
+}
+
+.title-block {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.page-eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--cyan-accessible); /* Orijinal açık mavi yerine 6.02:1 AA+ */
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.85rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.toolbar-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  background: var(--tool-bg);
+  color: #111827;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-btn--text {
+  font-size: 0.88rem;
+}
+
+.tool-btn:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+
+/* ==========================================================================
+   3 SÜTUNLU ORİJİNAL KADIKÖY KART DÜZENİ
+   ========================================================================== */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr) 295px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 18px rgba(17, 31, 40, 0.06);
+}
+
+/* SOL: BAŞKAN MENÜSÜ */
+.side-nav {
+  padding: 1.25rem 1.15rem;
+}
+
+.side-nav__heading {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.side-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.side-nav__list a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.side-nav__list a:hover {
+  background: #F3F6FC;
+  color: var(--navy);
+}
+
+.side-nav__list a.is-active {
+  color: var(--navy);
+  font-weight: 700;
+  background: #EEF2FF;
+}
+
+/* ORTA: BAŞKANA MESAJ FORMU */
+.form-intro {
+  margin: 0 0 1.35rem;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.req-star {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.alert-box {
+  background: var(--error-bg);
+  border: 2px solid var(--error);
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1.25rem;
+  color: var(--error);
+}
+
+.alert-box__title {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+
+.alert-box__count {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.alert-box__list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.alert-box__list a {
+  color: var(--error);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.success-box {
+  background: var(--success-bg);
+  border: 2px solid var(--success);
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1.25rem;
+  color: var(--success);
+}
+
+.success-box__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.02rem;
+}
+
+.success-box__text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.field {
+  margin-bottom: 1.05rem;
+}
+
+.field label,
+.fake-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: #111827;
+  font-size: 0.95rem;
+}
+
+.label-opt {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: inherit;
+  font-size: 0.98rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted); /* 6.76:1 AA+ (orijinal #9CA3AF = 2.54:1 idi) */
+  opacity: 1;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--navy);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.field-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.char-count {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field-error {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--error);
+}
+
+/* ORİJİNAL KESİKLİ "DOSYA SEÇ" KUTUSU (Klavyeyle erişilebilir!) */
+.file-upload__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 1rem;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: #FAFAFA;
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.file-upload__box:hover {
+  border-color: var(--cyan-accessible);
+  background: #F0F9FF;
+}
+
+.file-upload__input:focus-visible + .file-upload__box {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--navy);
+  border-style: solid;
+  background: #EFF6FF;
+}
+
+.file-upload__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.file-upload__status {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--error);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  font-family: inherit;
+}
+
+/* KVKK */
+.checkbox-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin-top: 0.1rem;
+  accent-color: var(--cyan-accessible);
+  cursor: pointer;
+}
+
+.checkbox-wrap label {
+  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* BUTONLAR (Orijinal Kadıköy yuvarlak köşeli Gönder butonu — AA kontrastlı) */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.6rem 2rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn--primary {
+  background: var(--cyan-accessible); /* 6.02:1 AA+ */
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background: var(--cyan-hover);
+}
+
+.btn--secondary {
+  background: #FFFFFF;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn--secondary:hover {
+  background: #F3F6FC;
+}
+
+/* SAĞ: BELEDİYE ADRESİMİZ */
+.info-card__title {
+  margin: 0 0 0.9rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.address-block {
+  font-style: normal;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.address-block p {
+  margin: 0 0 0.55rem;
+}
+
+.address-block a {
+  color: var(--cyan-accessible);
+  font-weight: 700;
+}
+
+.map-figure {
+  margin: 0 0 0.75rem;
+}
+
+.offline-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+}
+
+.map-caption {
+  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.map-open-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan-accessible);
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   FOOTER (Orijinal #111F28 Kadıköy Footer + Resmi Footer Logo)
+   ========================================================================== */
+.site-footer {
+  background: var(--slate-dark);
+  color: #FFFFFF;
+  padding-top: 2.5rem;
+  padding-bottom: 4.5rem; /* Sol alttaki sabit demo-dock hiçbir zaman footer'ı örtmez! */
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer-logo {
+  display: block;
+  margin-bottom: 1rem;
+  height: 64px;
+  width: auto;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+}
+
+.footer-text {
+  margin: 0 0 0.85rem;
+  color: #D1D5DB;
+  font-size: 0.92rem;
+}
+
+.newsletter-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.newsletter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.newsletter-row input {
+  flex: 1 1 180px;
+  min-height: 46px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  border: 1.5px solid #94A3B8;
+  background: #FFFFFF;
+  color: #111827;
+  font-size: 0.95rem;
+}
+
+.newsletter-row input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.btn--footer {
+  background: var(--cyan-accessible);
+  color: #FFFFFF;
+  min-height: 46px;
+  padding: 0.55rem 1.25rem;
+  border-color: #7DD3FC;
+}
+
+.btn--footer:hover {
+  background: var(--cyan-hover);
+}
+
+.newsletter-status {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FDE68A;
+  min-height: 1.2em;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #E5E7EB;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 1rem;
+  font-size: 0.88rem;
+  color: #D1D5DB;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   SOL ALT SABİT PROTOTİP DOCK (Bozuk 3. parti overlay yerine temiz kontrol)
+   ========================================================================== */
+.demo-dock {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1500;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  background: rgba(17, 31, 40, 0.94);
+  border: 2px solid #93C5FD;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.dock-btn--primary {
+  background: #FBBF24;
+  color: #111827; /* 12.1:1 AAA */
+}
+
+.dock-btn--primary:hover {
+  background: #F59E0B;
+}
+
+.dock-btn--secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: #93C5FD;
+}
+
+.dock-btn--secondary:hover,
+.dock-btn--secondary[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--slate-dark);
+  border-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   NE YAPTIK? MODAL DİALOG
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 31, 40, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 3000;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  background: #FFFFFF;
+  color: var(--text);
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 3px solid var(--navy);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.modal__header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.modal__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #E5E7EB;
+}
+
+.modal__close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid #FFFFFF;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: #FFFFFF;
+  color: var(--navy);
+}
+
+.modal__body {
+  padding: 1.2rem 1.4rem;
+}
+
+.fix-list {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.4rem;
+  background: #F8FAFC;
+  border-top: 1px solid var(--card-border);
+}
+
+/* ==========================================================================
+   SAYFA ÜZERİ 1-9 İYİLEŞTİRME İŞARETÇİLERİ (Çakışmasız)
+   ========================================================================== */
+body.show-annotations [data-annotate] {
+  position: relative;
+  outline: 3px dashed #065F46;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+body.show-annotations [data-annotate="5"],
+body.show-annotations [data-annotate="6"],
+body.show-annotations [data-annotate="8"] {
+  padding-top: 16px;
+}
+
+body.show-annotations [data-annotate]::after {
+  content: attr(data-annotate-label);
+  position: absolute;
+  top: -15px;
+  right: 8px;
+  z-index: 900;
+  background: #065F46; /* 7.77:1 AAA */
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+body.show-annotations .skip-wrap::after {
+  top: 50%;
+  left: 200px;
+  right: auto;
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   RESPONSIVE & 320px (%400 ZOOM) SIFIR TAŞMA REFLOW (WCAG 1.4.10 AA)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .signature-wrap {
+    display: none;
+  }
+
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    width: 100%;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .nav-list.is-open {
+    display: flex;
+  }
+
+  .nav-trigger,
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 0.25rem;
+    border-top-width: 1px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 0.85rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .top-bar__inner {
+    justify-content: center;
+  }
+
+  .demo-dock {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    justify-content: center;
+  }
+
+  .site-footer {
+    padding-bottom: 6rem;
+  }
+
+  body.show-annotations [data-annotate]::after {
+    white-space: normal;
+    max-width: 240px;
+  }
+
+  body.show-annotations .skip-wrap::after {
+    position: static;
+    display: inline-block;
+    transform: none;
+    margin-left: 0.5rem;
+  }
+}

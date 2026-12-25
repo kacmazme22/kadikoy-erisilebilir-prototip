@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T.C. Kadıköy Belediyesi Başkana Mesaj sayfasının mevcut tasarım diline sadık kalınarak WCAG 2.1/2.2 AA standartlarına göre iyileştirilmiş erişilebilir prototipi.">
+  <title>Kadıköy Belediyesi - Başkana Mesaj (Erişilebilir Prototip)</title>
+  <link rel="icon" href="assets/baskan-ikon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="sayfa-basi">
+  <!-- 1. SKIP-LINK (WCAG 2.4.1 A) — Varsayılan gizli, ilk Tab'da üst şerit olarak açılır -->
+  <div class="skip-wrap" data-annotate="1" data-annotate-label="1 · Skip-Link (WCAG 2.4.1)">
+    <a href="#ana-icerik" class="skip-link">Ana içeriğe geç</a>
+  </div>
+
+  <!-- HEADER: ÜST SOSYAL MEDYA ŞERİDİ + ORİJİNAL KADIKÖY LOGO + 8 MENÜ + ATATÜRK İMZASI -->
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar__inner">
+        <div class="top-bar__social-group">
+          <span class="top-bar__slogan">Bizi Sosyal Medya Kanallarımızdan Takip Etmeyi Unutmayın</span>
+          <div class="top-bar__socials">
+            <a href="https://www.facebook.com/kadikoybelediye" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="Kadıköy Belediyesi Facebook sayfası (yeni sekmede açılır)">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/user/kadikoybelediye" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="Kadıköy Belediyesi YouTube kanalı (yeni sekmede açılır)">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+            <a href="https://twitter.com/kadikoybelediye" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="Kadıköy Belediyesi X hesabı (yeni sekmede açılır)">
+              <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/kadikoybelediye" target="_blank" rel="noopener noreferrer" class="top-social-link" aria-label="Kadıköy Belediyesi Instagram hesabı (yeni sekmede açılır)">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <a href="tel:+902164445522" class="top-bar__phone" aria-label="444 55 22 Kadıköy Belediyesi Çağrı Merkezi">
+          <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>444 55 22</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container site-header__inner">
+      <a href="#sayfa-basi" class="brand">
+        <img src="assets/kadikoy-logo.png" alt="T.C. Kadıköy Belediyesi Ana Sayfa" width="174" height="64">
+      </a>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Ana menüyü aç" aria-expanded="false" aria-controls="ana-menu-listesi">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menü</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Ana menü" data-annotate="2" data-annotate-label="2 · Klavye + Esc Erişimli 6 Açılır Menü (WCAG 2.1.1)">
+        <ul id="ana-menu-listesi" class="nav-list">
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-kurumsal">KURUMSAL</button>
+            <ul id="menu-kurumsal" class="dropdown-menu" hidden>
+              <li><a href="https://www.kadikoy.bel.tr/tr/kadikoy-kurumsal">Kadıköy Kurumsal</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/baskan-yardimcilari">Başkan Yardımcıları</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/mudurlukler">Müdürlükler</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/program-ve-raporlar">Program ve Raporlar</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/belediye-meclisi">Belediye Meclisi</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/hizmet-standartlari">Hizmet Standartları</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-kadikoy">KADIKÖY</button>
+            <ul id="menu-kadikoy" class="dropdown-menu" hidden>
+              <li><a href="https://www.kadikoy.bel.tr/tr/cografi-konum">Coğrafi Konum</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/ilce-yapisi">İlçe Yapısı</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/kadikoyun-tarihcesi">Kadıköy’ün Tarihçesi</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/kadikoyde-ilklerimiz">Kadıköy’de İlklerimiz</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="https://www.kadikoy.bel.tr/tr/birimlerimiz" class="nav-link">BİRİMLERİMİZ</a>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-hizmetler">HİZMETLER</button>
+            <ul id="menu-hizmetler" class="dropdown-menu" hidden>
+              <li><a href="https://www.kadikoy.bel.tr/tr/afet-bilgi-sistemi">Afet Bilgi Sistemi</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/cimer-bilgi-edinme">CİMER Bilgi Edinme</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/odeme-kanallari">Ödeme Kanalları</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/kent-rehberi">Kent Rehberi</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-ihaleler">İHALELER</button>
+            <ul id="menu-ihaleler" class="dropdown-menu" hidden>
+              <li><a href="https://www.kadikoy.bel.tr/tr/gelecek-ihaleler">Gelecek İhaleler</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/kapanan-ihaleler">Kapanan İhaleler</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/ihale-arama">İhale Arama</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="https://kultursanat.kadikoy.bel.tr/" class="nav-link">KÜLTÜR SANAT</a>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-basin">BASIN</button>
+            <ul id="menu-basin" class="dropdown-menu" hidden>
+              <li><a href="https://www.gazetekadikoy.com.tr/">Gazete Kadıköy</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/basinda-kadikoy">Basında Kadıköy</a></li>
+              <li><a href="https://www.kadikoy.bel.tr/tr/galeri">Galeri</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-iletisim">İLETİŞİM</button>
+            <ul id="menu-iletisim" class="dropdown-menu" hidden>
+              <li><a href="https://www.kadikoy.bel.tr/tr/telefon-rehberi">Telefon Rehberi</a></li>
+              <li><a href="#adres-karti">Kroki ve Adres</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="signature-wrap">
+        <img src="assets/ataturk-imza.png" alt="Mustafa Kemal Atatürk imzası" width="144" height="53">
+      </div>
+    </div>
+  </header>
+
+  <!-- EKMEK KIRINTISI (WCAG 3.2.3 AA & 2.5.8 AA: Küçük "Home Icon" yerine ≥44px erişilebilir yol) -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <nav aria-label="Sayfa konumu" data-annotate="3" data-annotate-label="3 · Ekmek Kırıntısı & ≥44px Hedef (WCAG 3.2.3 & 2.5.8)">
+        <ol class="breadcrumb-list">
+          <li><a href="https://www.kadikoy.bel.tr/tr">Ana Sayfa</a></li>
+          <li><a href="https://www.kadikoy.bel.tr/tr/baskan">Başkan</a></li>
+          <li aria-current="page">Başkana Mesaj</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ANA İÇERİK (<main> + H1 -> H2 -> H3) -->
+  <main id="ana-icerik" tabindex="-1" class="page-main">
+    <div class="container">
+      <!-- Orijinal Ortalanmış Başlık Bloğu + Sağda Orijinal Stil Araç Çubuğu -->
+      <div class="title-block">
+        <p class="page-eyebrow">Söylemek İstedikleriniz</p>
+        <h1>Başkana Mesaj</h1>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="toolbar" role="toolbar" aria-label="Yazı boyutu, yazdırma ve paylaşım araçları" data-annotate="4" data-annotate-label="4 · Türkçe Adlı & Çalışan A+/A- Araç Çubuğu (WCAG 4.1.2 & 2.5.8)">
+          <button type="button" id="font-inc-btn" class="tool-btn" aria-label="A+ Yazı boyutunu büyüt">A<sup>+</sup></button>
+          <button type="button" id="font-dec-btn" class="tool-btn" aria-label="A- Yazı boyutunu küçült">A<sup>-</sup></button>
+          <button type="button" id="font-reset-btn" class="tool-btn tool-btn--text" aria-label="100% Yazı boyutunu sıfırla">100%</button>
+          <button type="button" id="print-btn" class="tool-btn" aria-label="Sayfayı yazdır">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button type="button" id="copy-link-btn" class="tool-btn" aria-label="Sayfa bağlantısını kopyala">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <span id="toolbar-status" class="sr-only" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- ORİJİNAL 3 SÜTUNLU KADIKÖY DÜZENİ: SOL YAN MENÜ | ORTA FORM | SAĞ ADRES+HARİTA -->
+      <div class="layout-grid">
+        <!-- SOL: BAŞKAN MENÜSÜ (Orijinal ikon ve kart stili) -->
+        <nav class="side-nav card" aria-labelledby="yan-menu-baslik">
+          <h2 id="yan-menu-baslik" class="side-nav__heading">BAŞKAN</h2>
+          <ul class="side-nav__list">
+            <li>
+              <a href="https://www.kadikoy.bel.tr/tr/ozgecmis">
+                <img src="assets/baskan-ikon.png" alt="" width="24" height="24">
+                <span>Özgeçmiş</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.kadikoy.bel.tr/tr/baskanin-mesaji">
+                <img src="assets/baskan-ikon.png" alt="" width="24" height="24">
+                <span>Başkanın Mesajı</span>
+              </a>
+            </li>
+            <li>
+              <a href="#baskana-mesaj-formu" aria-current="page" class="is-active">
+                <img src="assets/baskan-ikon.png" alt="" width="24" height="24">
+                <span>Başkana Mesaj</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.kadikoy.bel.tr/tr/baskan-ile-fotograflar">
+                <img src="assets/baskan-ikon.png" alt="" width="24" height="24">
+                <span>Başkan İle Fotoğraflar</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- ORTA: BAŞKANA MESAJ FORMU -->
+        <section id="baskana-mesaj-formu" class="form-card card" aria-labelledby="form-baslik">
+          <h2 id="form-baslik" class="sr-only">Başkana Mesaj Formu</h2>
+          <p class="form-intro">Başkana mesaj göndermek için yıldız (<span class="req-star" aria-hidden="true">*</span>) ile işaretli zorunlu alanları doldurup ‘Gönder’ butonuna tıklayınız. Ek dosya yükleme isteğe bağlıdır.</p>
+
+          <!-- CANLI HATA ÖZETİ (WCAG 3.3.1 & 4.1.3) -->
+          <div id="hata-ozeti" class="alert-box" role="alert" tabindex="-1" hidden data-annotate="7" data-annotate-label="7 · Canlı role=alert Hata Özeti + 1. Alana Odak (WCAG 3.3.1 & 4.1.3)">
+            <h3 class="alert-box__title">✕ Formda düzeltilmesi gereken alanlar var</h3>
+            <p id="hata-ozeti-sayac" class="alert-box__count"></p>
+            <ul id="hata-ozeti-listesi" class="alert-box__list"></ul>
+          </div>
+
+          <!-- CANLI BAŞARI MESAJI -->
+          <div id="basari-mesaji" class="success-box" role="status" aria-live="polite" tabindex="-1" hidden>
+            <h3 class="success-box__title">✓ Mesajınız başarıyla doğrulandı (Offline Prototip)</h3>
+            <p id="basari-detay" class="success-box__text"></p>
+          </div>
+
+          <form id="mesaj-formu" novalidate data-annotate="5" data-annotate-label="5 · Doğru Etiket + Görünür Odak + 6.76:1 Placeholder (WCAG 1.3.1, 2.4.7, 3.3.2)">
+            <div class="form-row">
+              <div class="field">
+                <label for="bm-ad">Ad <span class="req-star" aria-hidden="true">*</span></label>
+                <input id="bm-ad" name="ad" type="text" autocomplete="given-name" required aria-required="true" aria-describedby="bm-ad-hata" placeholder="Ad">
+                <p id="bm-ad-hata" class="field-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="bm-soyad">Soyad <span class="req-star" aria-hidden="true">*</span></label>
+                <input id="bm-soyad" name="soyad" type="text" autocomplete="family-name" required aria-required="true" aria-describedby="bm-soyad-hata" placeholder="Soyad">
+                <p id="bm-soyad-hata" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="bm-tc">TC Kimlik No <span class="req-star" aria-hidden="true">*</span></label>
+                <input id="bm-tc" name="tc" type="text" inputmode="numeric" maxlength="11" required aria-required="true" aria-describedby="bm-tc-ipucu bm-tc-hata" placeholder="TC Kimlik No">
+                <p id="bm-tc-ipucu" class="field-hint">11 haneli rakam giriniz.</p>
+                <p id="bm-tc-hata" class="field-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="bm-tel">Telefon Numarası <span class="req-star" aria-hidden="true">*</span></label>
+                <input id="bm-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="bm-tel-ipucu bm-tel-hata" placeholder="Telefon Numarası">
+                <p id="bm-tel-ipucu" class="field-hint">Örn. 0532 123 45 67</p>
+                <p id="bm-tel-hata" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bm-eposta">E-Posta Adresi <span class="req-star" aria-hidden="true">*</span></label>
+              <input id="bm-eposta" name="eposta" type="email" autocomplete="email" required aria-required="true" aria-describedby="bm-eposta-hata" placeholder="E-Posta Adresi">
+              <p id="bm-eposta-hata" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="bm-konu">Mesaj Başlığı <span class="req-star" aria-hidden="true">*</span></label>
+              <input id="bm-konu" name="konu" type="text" required aria-required="true" aria-describedby="bm-konu-hata" placeholder="Mesaj Başlığı">
+              <p id="bm-konu-hata" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="bm-mesaj">Mesaj <span class="req-star" aria-hidden="true">*</span></label>
+              <textarea id="bm-mesaj" name="mesaj" rows="5" maxlength="1000" required aria-required="true" aria-describedby="bm-mesaj-ipucu bm-mesaj-hata"></textarea>
+              <div class="field-meta">
+                <p id="bm-mesaj-ipucu" class="field-hint">En az 10, en fazla 1000 karakter.</p>
+                <span id="bm-mesaj-sayac" class="char-count" aria-live="polite">0 / 1000 karakter</span>
+              </div>
+              <p id="bm-mesaj-hata" class="field-error" hidden></p>
+            </div>
+
+            <!-- KLAVYE ERİŞİMLİ DOSYA SEÇ (Orijinal kesikli kutu görünümü korunarak düzeltildi!) -->
+            <div class="field" data-annotate="6" data-annotate-label="6 · Klavyeyle Erişilen Dosya Seç (sr-only + :focus-within, WCAG 2.1.1)">
+              <span class="fake-label">Dosya <span class="label-opt">(İsteğe bağlı)</span></span>
+              <div class="file-upload">
+                <input id="bm-dosya" name="dosya" type="file" class="sr-only file-upload__input" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" aria-describedby="bm-dosya-ipucu bm-dosya-durum">
+                <label for="bm-dosya" class="file-upload__box">Dosya Seç</label>
+                <div class="file-upload__status-row">
+                  <p id="bm-dosya-durum" class="file-upload__status" aria-live="polite">Henüz dosya seçilmedi.</p>
+                  <button type="button" id="bm-dosya-temizle" class="btn-link" hidden>Seçili dosyayı kaldır</button>
+                </div>
+                <p id="bm-dosya-ipucu" class="field-hint">PDF, JPG, PNG veya DOCX (en fazla 5 MB). Klavyede Tab + Boşluk/Enter ile açılır.</p>
+              </div>
+            </div>
+
+            <div class="field field--checkbox">
+              <div class="checkbox-wrap">
+                <input id="bm-kvkk" name="kvkk" type="checkbox" required aria-required="true" aria-describedby="bm-kvkk-hata">
+                <label for="bm-kvkk">6698 sayılı KVKK Aydınlatma Metni’ni okudum ve onaylıyorum. <span class="req-star" aria-hidden="true">*</span></label>
+              </div>
+              <p id="bm-kvkk-hata" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-actions" data-annotate="8" data-annotate-label="8 · Kurumsal Mavi Kontrast Düzeltmesi #00699A = 6.02:1 (WCAG 1.4.3)">
+              <button type="submit" class="btn btn--primary">Gönder</button>
+              <button type="reset" id="form-temizle-btn" class="btn btn--secondary">Temizle</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SAĞ: BELEDİYE ADRESİMİZ (Orijinal sağ kart tasarımı + başlıklı offline harita) -->
+        <aside id="adres-karti" class="info-card card" aria-labelledby="adres-baslik" data-annotate="9" data-annotate-label="9 · Başlıklı Offline Harita & 320px Taşmasız Reflow (WCAG 4.1.2 & 1.4.10)">
+          <h2 id="adres-baslik" class="info-card__title">Belediye Adresimiz</h2>
+          <address class="address-block">
+            <p><strong>Adres:</strong> Hasanpaşa Mah. Fahrettin Kerim Gökay Cad. No:2 Kadıköy/İstanbul</p>
+            <p><strong>Telefon:</strong> <a href="tel:+902165425000">(0216) 542 50 00</a></p>
+            <p><strong>Mail:</strong> <a href="mailto:bilgi@kadikoy.bel.tr">bilgi@kadikoy.bel.tr</a></p>
+          </address>
+
+          <figure class="map-figure">
+            <svg class="offline-map" role="img" aria-label="T.C. Kadıköy Belediyesi konum haritası: Hasanpaşa Mahallesi, Fahrettin Kerim Gökay Caddesi No 2, Söğütlüçeşme Metrobüs Durağı yakını." viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg">
+              <rect width="280" height="230" rx="8" fill="#E8EEF3"/>
+              <path d="M0 175 L280 135" stroke="#FFFFFF" stroke-width="14"/>
+              <path d="M112 0 L152 230" stroke="#FFFFFF" stroke-width="12"/>
+              <path d="M15 70 L265 95" stroke="#F8FAFC" stroke-width="8"/>
+              <rect x="20" y="182" width="122" height="24" rx="5" fill="#162B7B"/>
+              <text x="81" y="198" text-anchor="middle" fill="#FFFFFF" font-family="Trebuchet MS, Arial, sans-serif" font-size="10.5" font-weight="bold">Söğütlüçeşme Metrobüs</text>
+              <circle cx="136" cy="112" r="14" fill="#DC2626"/>
+              <circle cx="136" cy="112" r="5" fill="#FFFFFF"/>
+              <rect x="155" y="96" width="114" height="32" rx="5" fill="#FFFFFF" stroke="#162B7B" stroke-width="1.5"/>
+              <text x="212" y="110" text-anchor="middle" fill="#162B7B" font-family="Trebuchet MS, Arial, sans-serif" font-size="10.5" font-weight="bold">T.C. Kadıköy Bld.</text>
+              <text x="212" y="122" text-anchor="middle" fill="#1E293B" font-family="Trebuchet MS, Arial, sans-serif" font-size="9.5">Hasanpaşa / İstanbul</text>
+            </svg>
+            <figcaption class="map-caption">Söğütlüçeşme Metrobüs Durağına 5 dk yürüme mesafesi.</figcaption>
+          </figure>
+
+          <a href="https://maps.google.com/?q=Kadikoy+Belediyesi+Hasanpasa+Istanbul" target="_blank" rel="noopener noreferrer" class="map-open-link">
+            Haritalar’da aç (Yeni sekme)
+          </a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER: ORİJİNAL #111F28 KADIKÖY FOOTER + RESMİ LOGO + AYRI BÜLTEN ID'Sİ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <img src="assets/kadikoy-logo-footer.png" alt="T.C. Kadıköy Belediyesi" width="180" height="71" class="footer-logo">
+        <h2>Haberiniz Olsun</h2>
+        <p class="footer-text">Kadıköy’deki etkinlik ve duyurulardan haberdar olmak için e-bültenimize kayıt olabilirsiniz.</p>
+        <form id="bulten-formu" class="newsletter-form" novalidate>
+          <label for="bulten-eposta" class="newsletter-label">E-Bülten E-Posta Adresiniz</label>
+          <div class="newsletter-row">
+            <input id="bulten-eposta" name="bultenEposta" type="email" autocomplete="email" required aria-required="true" aria-describedby="bulten-durum" placeholder="E-Posta Adresiniz">
+            <button type="submit" class="btn btn--footer">Kayıt Ol</button>
+          </div>
+          <p id="bulten-durum" class="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h2>Başkan</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.kadikoy.bel.tr/tr/ozgecmis">Özgeçmiş</a></li>
+          <li><a href="https://www.kadikoy.bel.tr/tr/baskanin-mesaji">Başkanın Mesajı</a></li>
+          <li><a href="#baskana-mesaj-formu">Başkana Mesaj</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>E-Belediye &amp; Erişilebilirlik</h2>
+        <ul class="footer-links">
+          <li><a href="https://ebelediye.kadikoy.bel.tr/">E-Belediye İşlemleri</a></li>
+          <li><a href="https://www.cimer.gov.tr/">CİMER Bilgi Edinme</a></li>
+          <li><a href="#neyaptik-modal" id="open-beyan-link">Erişilebilirlik Beyanı ve Geri Bildirim</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 T.C. Kadıköy Belediyesi — Dijital Erişilebilirlik Final Projesi Erişilebilir Prototip Çalışması (Ediz Kaçmaz, Yunuscan Taşdemir, Esma Civil)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SOL ALTTA SABİT PROTOTİP REHBERİ (Bozuk 3. parti Accessiblee eklentisi yerine!) -->
+  <div class="demo-dock" role="region" aria-label="Prototip inceleme kontrolleri">
+    <button type="button" id="open-neyaptik-btn" class="dock-btn dock-btn--primary" aria-haspopup="dialog" aria-controls="neyaptik-modal" aria-expanded="false">
+      Ne Yaptık? (9 Düzeltme)
+    </button>
+    <button type="button" id="toggle-highlights-btn" class="dock-btn dock-btn--secondary" aria-pressed="false">
+      <span>İşaretçileri Aç</span>
+    </button>
+  </div>
+
+  <!-- DİNAMİK "NE YAPTIK?" ERİŞİLEBİLİR DİYALOG PANELİ -->
+  <div id="neyaptik-backdrop" class="modal-backdrop" hidden>
+    <div id="neyaptik-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="neyaptik-baslik" aria-describedby="neyaptik-ozet">
+      <div class="modal__header">
+        <div>
+          <h2 id="neyaptik-baslik">Mevcut Sitede Neleri Düzelttik?</h2>
+          <p id="neyaptik-ozet" class="modal__sub">Kadıköy Belediyesi’nin mevcut tasarım dilini bozmadan yalnızca erişilebilirlik hatalarını düzelten 9 iyileştirme:</p>
+        </div>
+        <button type="button" id="close-neyaptik-btn" class="modal__close" aria-label="Ne Yaptık penceresini kapat">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <ol class="fix-list">
+          <li><strong>Skip-Link &amp; Landmarklar (WCAG 2.4.1, 1.3.1 A):</strong> İlk <code>Tab</code> durağında görünür <em>"Ana içeriğe geç"</em> bağlantısı, <code>&lt;main&gt;</code>, ekmek kırıntısı ve atlamasız <code>H1 → H2 → H3</code> başlık hiyerarşisi eklendi.</li>
+          <li><strong>Klavyeyle Açılan 6 Üst Menü (WCAG 2.1.1 A):</strong> Yalnızca fareyle açılan <code>hidden group-hover:block</code> kaldırıldı; 6 açılır menü <code>&lt;button aria-expanded&gt;</code> + <code>Enter / Space / Esc / Ok</code> tuşlarıyla çalışıyor.</li>
+          <li><strong>Benzersiz Form ID ve Etiketleri (WCAG 1.3.1, 3.3.2, 2.5.3 A):</strong> 5 sahipsiz etiket bağlandı; <code>E-Posta</code> etiketi artık footer bültenine zıplamıyor (<code>bm-eposta</code> vs. <code>bulten-eposta</code>), <code>Dosya</code> etiketi <code>Mesaj</code>’a karışmıyor.</li>
+          <li><strong>Görünür Odak Halkaları (WCAG 2.4.7 AA):</strong> 6 metin kutusundaki <code>focus:outline-none</code> kaldırıldı; her etkileşimli öğede belirgin <code>3px :focus-visible</code> çerçevesi var.</li>
+          <li><strong>Klavye Erişimli "Dosya Seç" (WCAG 2.1.1 A):</strong> <code>display: none</code> yerine <code>sr-only</code> + <code>:focus-within</code> kullanıldı; <code>Tab</code> + <code>Boşluk/Enter</code> ile açılıyor ve seçilen dosya <code>aria-live</code> ile okunuyor.</li>
+          <li><strong>Canlı Form Doğrulama ve Odak Yönetimi (WCAG 3.3.1 A, 4.1.3 AA):</strong> Boş gönderimde üstte tıklanabilir <code>role="alert"</code> hata özeti, <code>aria-invalid="true"</code> ve odağın 7. alan (<code>Mesaj</code>) yerine <strong>1. hatalı alana (<code>Ad</code>)</strong> taşınması sağlandı.</li>
+          <li><strong>Kurumsal Renk Kontrastı (WCAG 1.4.3 AA):</strong> Kadıköy’ün düşük kontrastlı <code>#0094CF</code> (3.42:1) mavisi yalnızca AA’yı geçecek kadar koyulaştırılarak <code>#00699A</code> (<strong>6.02:1</strong>), placeholder <code>#9CA3AF</code> (2.54:1) → <code>#525C6B</code> (<strong>6.76:1</strong>) yapıldı.</li>
+          <li><strong>3. Parti Overlay Kaldırıldı, Kaynak Kod Temizlendi (WCAG 4.1.2 A, 2.5.8 AA):</strong> NVDA’da <em>"button geçiş düğmesi basılı değil"</em> okutan 3. parti <code>Accessiblee</code> eklentisi yerine temiz Türkçe <code>aria-label</code>’lar, gerçek çalışan <code>A+/A-</code> araç çubuğu ve başlıklı offline harita kartı eklendi.</li>
+          <li><strong>%200–%400 Yakınlaştırma &amp; 320px Reflow (WCAG 1.4.10 AA):</strong> 320px genişlikte sıfır yatay taşma ve sıfır öğe örtüşmesi sağlandı; footer’a <code>S08</code> kapsamında <em>Erişilebilirlik Beyanı</em> bağlantısı eklendi.</li>
+        </ol>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" id="modal-toggle-highlights" class="btn btn--primary">Sayfa Üzerinde 1–9 İşaretçilerini Aç</button>
+        <button type="button" id="modal-close-footer" class="btn btn--secondary">Kapat (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
