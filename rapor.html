@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Erişilebilirlik Final Raporu — Kadıköy Belediyesi (Sesli &amp; Etkileşimli Sürüm)</title>
+<style>
+:root {
+  --bg: #F5F7FC;
+  --surface: #FFFFFF;
+  --text: #1F2937;
+  --muted: #475569;
+  --navy: #162B7B;
+  --navy-dark: #14245F;
+  --accent: #E8912D;
+  --border: #CBD5E1;
+  --row-alt: #EEF2FA;
+  --green: #166534;
+  --green-bg: #F0FDF4;
+  --red: #B91C1C;
+  --red-bg: #FEF2F2;
+  --focus: #162B7B;
+  --scale: 1;
+}
+body.theme-dark {
+  --bg: #0F172A; --surface: #1E293B; --text: #F8FAFC; --muted: #CBD5E1;
+  --navy: #93C5FD; --navy-dark: #020617; --border: #475569; --row-alt: #273549;
+  --green: #86EFAC; --green-bg: #052E16; --red: #FCA5A5; --red-bg: #450A0A; --focus: #FACC15;
+}
+body.theme-hc {
+  --bg: #000000; --surface: #000000; --text: #FFFF00; --muted: #FFFFFF;
+  --navy: #00FFFF; --navy-dark: #000000; --border: #FFFF00; --row-alt: #111111;
+  --green: #00FF00; --green-bg: #001A00; --red: #FF6B6B; --red-bg: #2B0000; --focus: #00FFFF;
+}
+body.theme-cream {
+  --bg: #FAF3E0; --surface: #FFFDF7; --text: #222222; --muted: #4A4A4A;
+  --navy: #162B7B; --navy-dark: #14245F; --border: #D6C9A8; --row-alt: #F4EBCE;
+}
+body.dyslexia-spacing {
+  letter-spacing: 0.055em; word-spacing: 0.14em; line-height: 1.85 !important;
+}
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: Arial, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+}
+:focus-visible {
+  outline: 3px solid var(--focus) !important; outline-offset: 2px;
+}
+.skip-link {
+  position: absolute; left: -9999px; top: 0; background: #162B7B; color: #FFFFFF;
+  padding: 12px 18px; font-weight: 700; z-index: 10000; border-radius: 0 0 6px 0;
+  text-decoration: none;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+/* Top Hero Header */
+.hero {
+  background: var(--navy-dark); color: #FFFFFF; border-bottom: 5px solid var(--accent);
+  padding: 24px 20px;
+}
+.hero-inner { max-width: 1120px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block; background: rgba(255,255,255,0.14); color: #FFC66E;
+  font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 1.75rem; line-height: 1.25; }
+.hero p { margin: 0 0 12px; color: #E2E8F0; font-size: 0.98rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+  border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 0.92rem;
+}
+.btn-proto { background: #E8912D; color: #111827; }
+.btn-proto:hover { background: #F59E0B; }
+.btn-gh { background: #FFFFFF; color: #14245F; }
+
+/* Sticky Accessibility & Audio Toolbar */
+.a11y-bar {
+  position: sticky; top: 0; z-index: 900; background: var(--surface);
+  border-bottom: 2px solid var(--border); padding: 10px 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.a11y-inner {
+  max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap;
+  gap: 8px; align-items: center; justify-content: space-between;
+}
+.tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tool-btn, .tool-select {
+  min-height: 40px; padding: 6px 11px; border: 1.5px solid var(--navy);
+  background: var(--surface); color: var(--navy); border-radius: 6px;
+  font-weight: 700; font-size: 0.86rem; cursor: pointer;
+}
+.tool-btn:hover, .tool-btn[aria-pressed="true"] {
+  background: var(--navy); color: var(--surface);
+}
+.tool-btn.primary { background: #166534; border-color: #166534; color: #FFFFFF; }
+.tool-btn.primary:hover { background: #14532D; }
+.tool-btn.stop { border-color: var(--red); color: var(--red); }
+.tool-btn.stop:hover { background: var(--red); color: #FFFFFF; }
+
+.sr-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* Main Layout */
+.layout {
+  max-width: 1120px; margin: 22px auto 60px; padding: 0 18px;
+  display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start;
+}
+.toc-nav {
+  position: sticky; top: 82px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.toc-nav h2 { margin: 0 0 10px; font-size: 1rem; color: var(--navy); border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+.toc-nav ol { margin: 0; padding-left: 18px; }
+.toc-nav li { margin-bottom: 6px; font-size: 0.88rem; }
+.toc-nav a { color: var(--navy); text-decoration: none; font-weight: 600; }
+.toc-nav a:hover { text-decoration: underline; }
+
+main {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px 32px; min-width: 0;
+}
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin: 26px 0 12px;
+}
+section:first-child .sec-head { margin-top: 0; }
+.sec-head h2 { margin: 0; font-size: 1.35rem; color: var(--navy); }
+.sec-listen-btn {
+  min-height: 36px; padding: 4px 10px; border: 1.5px solid var(--navy);
+  background: var(--row-alt); color: var(--navy); border-radius: 6px;
+  font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+.sec-listen-btn:hover { background: var(--navy); color: var(--surface); }
+h3 { color: var(--navy); font-size: 1.1rem; margin: 18px 0 8px; }
+p { margin: 0 0 11px; }
+.report-list { margin: 0 0 14px; padding-left: 22px; }
+.report-list li { margin-bottom: 7px; }
+
+/* Active spoken highlight */
+.speaking-now {
+  background: #FEF08A !important; color: #111827 !important;
+  outline: 3px solid #D97706 !important; border-radius: 4px; padding: 3px 6px;
+}
+
+/* Figures */
+.report-fig {
+  margin: 18px 0; padding: 12px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; text-align: center;
+}
+.report-fig img { max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--border); }
+.report-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+/* Tables */
+.tbl-caption { font-weight: 700; color: var(--navy); margin: 16px 0 6px; font-size: 0.96rem; }
+.tbl-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+thead th { background: #162B7B; color: #FFFFFF; font-weight: 700; }
+tbody tr:nth-child(even) { background: var(--row-alt); }
+
+/* Code compare */
+.code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 16px; }
+.code-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.code-hdr { padding: 6px 10px; font-weight: 700; font-size: 0.86rem; color: #FFFFFF; }
+.code-box.bad .code-hdr { background: #B91C1C; }
+.code-box.bad pre { background: var(--red-bg); }
+.code-box.good .code-hdr { background: #166534; }
+.code-box.good pre { background: var(--green-bg); }
+.code-box pre { margin: 0; padding: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.84rem; line-height: 1.4; }
+
+/* Reading Guide Ruler */
+#reading-guide {
+  display: none; position: fixed; left: 0; right: 0; height: 42px;
+  background: rgba(232, 145, 45, 0.16); border-top: 2px solid #E8912D; border-bottom: 2px solid #E8912D;
+  pointer-events: none; z-index: 9500;
+}
+body.guide-on #reading-guide { display: block; }
+
+footer {
+  background: var(--navy-dark); color: #E2E8F0; text-align: center;
+  padding: 20px; font-size: 0.9rem;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc-nav { position: static; }
+  .code-grid { grid-template-columns: 1fr; }
+  main { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#rapor-icerik">Ana rapor içeriğine geç</a>
+<div id="reading-guide" aria-hidden="true"></div>
+<div id="live-status" class="sr-status" role="status" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">DİJİTAL ERİŞİLEBİLİRLİK VE KAPSAYICI TASARIM · FİNAL PROJESİ RAPORU (SESLİ WEB SÜRÜMÜ)</div>
+    <h1>Kadıköy Belediyesi Web Sitesi (kadikoy.bel.tr) Erişilebilirlik Denetimi ve Prototip</h1>
+    <p>Proje Ekibi: <strong>Ediz Kaçmaz · Yunuscan Taşdemir · Esma Civil</strong> &nbsp;|&nbsp; Referans Site: akademik.yok.gov.tr &nbsp;|&nbsp; Aralık 2026</p>
+    <div class="hero-links">
+      <a class="btn-proto" href="index.html">← Canlı Erişilebilir Prototipe Geç (Başkana Mesaj)</a>
+      <a class="btn-gh" href="https://github.com/kacmazme22/kadikoy-erisilebilir-prototip" target="_blank" rel="noopener noreferrer">GitHub Kaynak Kodları (Yeni Sekme)</a>
+    </div>
+  </div>
+</header>
+
+<div class="a11y-bar" role="region" aria-label="Dahili Türkçe Sesli Okuyucu ve Erişilebilirlik Araç Çubuğu">
+  <div class="a11y-inner">
+    <div class="tool-group" aria-label="Sesli okuma kontrolleri">
+      <button type="button" id="tts-play" class="tool-btn primary">▶ Raporu Dinle (TR)</button>
+      <button type="button" id="tts-pause" class="tool-btn">⏸ Duraklat</button>
+      <button type="button" id="tts-stop" class="tool-btn stop">⏹ Durdur</button>
+      <label for="tts-rate" class="sr-status">Okuma hızı</label>
+      <select id="tts-rate" class="tool-select" aria-label="Sesli okuma hızı">
+        <option value="0.85">Hız: 0.85x (Yavaş)</option>
+        <option value="1" selected>Hız: 1.0x (Normal)</option>
+        <option value="1.2">Hız: 1.2x (Hızlı)</option>
+        <option value="1.45">Hız: 1.45x (Çok Hızlı)</option>
+      </select>
+    </div>
+    <div class="tool-group" aria-label="Görsel erişilebilirlik ayarları">
+      <button type="button" id="font-dec" class="tool-btn" aria-label="Yazı boyutunu küçült">A-</button>
+      <button type="button" id="font-reset" class="tool-btn" aria-label="Yazı boyutunu sıfırla">%100</button>
+      <button type="button" id="font-inc" class="tool-btn" aria-label="Yazı boyutunu büyüt">A+</button>
+      <label for="theme-select" class="sr-status">Görünüm teması</label>
+      <select id="theme-select" class="tool-select" aria-label="Kontrast ve renk teması">
+        <option value="">Tema: Standart Açık</option>
+        <option value="theme-hc">Yüksek Kontrast (Siyah/Sarı)</option>
+        <option value="theme-dark">Koyu Mod</option>
+        <option value="theme-cream">Disleksi Dostu Krem</option>
+      </select>
+      <button type="button" id="toggle-dyslexia" class="tool-btn" aria-pressed="false">Disleksi Aralığı</button>
+      <button type="button" id="toggle-guide" class="tool-btn" aria-pressed="false">Okuma Cetveli</button>
+      <button type="button" id="reset-all" class="tool-btn">Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc-nav" aria-label="Rapor İçindekiler">
+    <h2>İçindekiler</h2>
+    <ol>
+      <li><a href="#ozet">Yönetici Özeti</a></li>
+<li><a href="#bolum-1">1. Giriş ve Seçilen Web Sitesinin Tanıtımı</a></li>
+<li><a href="#bolum-2">2. Kullanılan Erişilebilirlik Denetim Araçları ve Yöntem</a></li>
+<li><a href="#bolum-3">3. Tespit Edilen Erişilebilirlik Sorunları</a></li>
+<li><a href="#bolum-4">4. Sorunların Kullanıcılar Üzerindeki Etkileri ve WCAG ile İlişkileri</a></li>
+<li><a href="#bolum-5">5. Teknik Çözüm Önerileri</a></li>
+<li><a href="#bolum-6">6. İşletmesel ve Kurumsal Çözüm Önerileri</a></li>
+<li><a href="#bolum-7">7. Varsa Geliştirilen Örnek Uygulama</a></li>
+<li><a href="#bolum-8">8. Sonuç ve Genel Değerlendirme</a></li>
+<li><a href="#bolum-9">9. Kaynakça, Kullanılan Yapay Zeka Sistemleri ve Yazılan Komutlar</a></li>
+    </ol>
+  </nav>
+
+  <main id="rapor-icerik" tabindex="-1">
+    <section id="ozet" aria-labelledby="ozet-h"><div class="sec-head"><h2 id="ozet-h" class="speakable">Yönetici Özeti</h2><button type="button" class="sec-listen-btn" data-section="ozet" aria-label="Yönetici Özeti bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Bu rapor, milyonlarca vatandaşa dijital belediyecilik hizmeti sunan Kadıköy Belediyesi kurumsal web sitesinin (kadikoy.bel.tr) WCAG 2.1/2.2 (POUR) ilkeleri doğrultusunda kapsamlı erişilebilirlik analizini, referans site YÖK Akademik (akademik.yok.gov.tr) ile karşılaştırmasını, teknik ve kurumsal çözüm önerilerini ve geliştirilen çalışan erişilebilir web prototipini sunmaktadır. Üç kritik sayfa (Ana Sayfa, Başkana Mesaj Formu, Haber Detay) üç otomatik araç (Google Lighthouse, WAVE v3.3.4.0, Deque axe-core v4.10.2) ile klavye Tab Stops, %200–%400 reflow, kontrast ve canlı Windows NVDA testlerinden geçirilmiştir. Denetimde Lighthouse&#x27;un 88–93 puan verdiği sayfalarda WAVE&#x27;in AIM 4.9–6.2/10 ölçtüğü, sitedeki Accessiblee eklentisinin adsız butonlara sahte &#x27; button&#x27; etiketi basarak otomatik skorları yanılttığı ve 36 alt menü linkinin klavyeye kapalı olduğu kanıtlanmıştır. Özgün Kadıköy kimliği korunarak eklentisiz yeniden kodlanan Başkana Mesaj prototipi; Lighthouse&#x27;ta 88 → 100/100, WAVE&#x27;de 22 Hata / AIM 4.9 → 0/0/0 / AIM 10.0 ve Deque axe-core&#x27;da 8 → 0 ihlal ile referans çıtayı (YÖK Akademik AIM 9.4) dahi aşmıştır.</p>
+</section>
+<section id="bolum-1" aria-labelledby="bolum-1-h"><div class="sec-head"><h2 id="bolum-1-h" class="speakable">1. Giriş ve Seçilen Web Sitesinin Tanıtımı</h2><button type="button" class="sec-listen-btn" data-section="bolum-1" aria-label="1. Giriş ve Seçilen Web Sitesinin Tanıtımı bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Dijital erişilebilirlik; görme, işitme, motor veya bilişsel farklılıklara sahip bireylerin yanı sıra yaşlı kullanıcıların, geçici engellilik yaşayanların ve farklı cihaz/ışık koşullarında web&#x27;e erişen herkesin dijital bilgi ve hizmetlerden eşit biçimde yararlanabilmesini ifade eder. Kamu kurumlarına ait belediye web siteleri yalnızca bilgilendirme vitrini değil; başvuru, dilekçe, ihale takibi ve acil duyuru kanalları olduğundan erişilebilirlik hem etik bir kapsayıcılık gereği hem de 5378 sayılı Engelliler Hakkında Kanun ve 2023/10 sayılı Cumhurbaşkanlığı Web Siteleri ve Mobil Uygulamaların Erişilebilirliği Genelgesi kapsamında kurumsal bir sorumluluktur.</p>
+<p class="speakable">Bu çalışmanın temel amacı; seçilen gerçek bir kurumsal web sitesinin yalnızca otomatik tarama araçlarıyla değil, aynı zamanda manuel klavye ve ekran okuyucu (NVDA) testleriyle incelenerek otomatik skorların kör noktalarını ortaya koymak, tespit edilen engelleri WCAG 2.1/2.2 POUR ilkeleriyle ilişkilendirmek, uygulanabilir teknik ve kurumsal çözümler geliştirmek ve somut bir erişilebilir prototip ile iyileşmeyi ölçülebilir biçimde kanıtlamaktır.</p>
+<h3 class="speakable">1.1. Referans Site İncelemesi ve Kıyaslama Çıtası (akademik.yok.gov.tr)</h3>
+<p class="speakable">Denetime geçmeden önce ders kapsamında iyi uygulama örneği olarak önerilen YÖK Akademik (https://akademik.yok.gov.tr/) sitesi 5 Aralık 2026 tarihinde Google Lighthouse (v13.6.0), WAVE (v3.3.4.0 — Details, Order, Structure, Contrast ve Styles OFF sekmeleri) ve manuel klavye/zoom/eklenti testleriyle incelenerek referans eşik değer oluşturulmuştur. YÖK Akademik; Lighthouse Masaüstü 100/100, Mobil 94/100, WAVE AIM 9.4/10 (0 Kontrast Hatası, 0 Uyarı, 2 Hata), yalın 4 öğeli üst menüsü, temiz HTML5 landmark iskeleti (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;), %100 anlamlı görsel alt metni ve kendi klavye erişilebilirliği yüksek 34+ kontrollü dahili Erişilebilirlik Menüsü (CTRL+U, 9 profil, OpenDyslexic/Atkinson Hyperlegible) ile güçlü bir referans sunmaktadır.</p>
+<p class="speakable">Bununla birlikte referans sitede dahi otomatik araçların kaçırdığı önemli manuel bulgular saptanmıştır: ayrı bir &lt;label&gt; olmadığı için tek etiket görevi gören arama yer tutucusunun kontrastı 2.41:1 (WCAG 1.4.3 AA altı), Skip-Link bulunmamakta (2.4.1), varsayılan modda arama/ARA odak halkaları bastırılmakta (2.4.7), yalnızca logoyu saran tek bir H1 bulunmakta (H2–H6 yok), 1.75x yazı büyütmede &#x27;Detaylı arama&#x27; ile &#x27;EN&#x27; butonu çakışmakta ve 320px dar ekranda sağ alttaki sabit menü butonu altbilgi telif metnini örtmektedir. Bu tespit, &quot;100/100 otomatik puan tam erişilebilirlik demek değildir&quot; ilkesinin ilk somut kanıtını oluşturmuştur (Şekil 1 ve Şekil 2).</p>
+<figure class="report-fig"><img src="rapor-figs/fig01_yok_ref.png" alt="Sol panelde YÖK Akademik sitesinin Google Lighthouse Masaüstü 100 puan ekran görüntüsü ve altta manuel test uyarısı; sağ panelde WAVE eklentisinin AIM 9.4 puanı, 2 hata ve 0 kontrast hatası özeti görülmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 1. Referans site akademik.yok.gov.tr için Google Lighthouse Masaüstü (100/100) ve WAVE (AIM 9.4/10) tarama sonuçları.</figcaption></figure>
+<figure class="report-fig"><img src="rapor-figs/fig02_yok_manuel.png" alt="Sol görselde 1.75x yazı büyütmede Detaylı arama bağlantısının EN butonuyla çakışması ve sabit butonun Sanatsal Faaliyetler başlığını örtmesi; sağ görselde 320 piksel genişlikte sabit erişilebilirlik butonunun altbilgi telif metninin üstüne binmesi gösterilmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 2. Referans sitede otomatik araçların kaçırdığı manuel bulgular: 1.75x büyütmede menü/sayaç çakışması (sol) ve 320px ekranda sabit butonun footer örtüşmesi (sağ).</figcaption></figure>
+<h3 class="speakable">1.2. Hedef Kurumsal Web Sitesi Seçimi ve İncelenen 3 Kritik Sayfa</h3>
+<p class="speakable">Hedef kurumsal web sitesi rastgele seçilmemiş; İstanbul 29 Mayıs Üniversitesi dışında geniş vatandaş kitlesine hizmet veren üç gerçek kamu kurumu (Kadıköy Belediyesi, Ankara Büyükşehir Belediyesi, İstanbul Büyükşehir Belediyesi) beş ölçütlü puanlama matrisiyle değerlendirilmiştir (Tablo 1). Ankara BB meta-refresh yönlendirmesi nedeniyle güvenilir Lighthouse ölçümü veremezken, İBB istemci taraflı yoğun JavaScript mimarisi nedeniyle WAVE web motorunda oluşturulamamıştır. Kadıköy Belediyesi (https://www.kadikoy.bel.tr/) 24/25 puanla POUR&#x27;un dört ilkesinde de öğretici hatalar barındırması, araç çelişkileri sunması ve &#x27;Başkana Mesaj&#x27; formunun erişilebilir prototip için elverişli olması nedeniyle hedef site seçilmiştir.</p>
+<p class="tbl-caption speakable">Tablo 1. Hedef Kurumsal Web Sitesi Seçim ve Puanlama Matrisi (Her Kriter 1–5 Puan)</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">Değerlendirme Kriteri</th><th scope="col">Kadıköy Belediyesi</th><th scope="col">Ankara BB</th><th scope="col">İBB</th></tr></thead><tbody><tr><th scope="row" class="speakable">1. Hata Çeşitliliği (4 POUR İlkesi Dengesi)</th><td class="speakable">5</td><td class="speakable">5</td><td class="speakable">4</td></tr><tr><th scope="row" class="speakable">2. Otomatik + Manuel Bulgu ve Araç Çelişkisi</th><td class="speakable">5</td><td class="speakable">3</td><td class="speakable">4</td></tr><tr><th scope="row" class="speakable">3. Küçük Uygulama / Prototipe Uygunluk</th><td class="speakable">5</td><td class="speakable">3</td><td class="speakable">3</td></tr><tr><th scope="row" class="speakable">4. Kurumsal ve Toplumsal Etki</th><td class="speakable">4</td><td class="speakable">5</td><td class="speakable">5</td></tr><tr><th scope="row" class="speakable">5. Halka Açık Denetim ve Ölçüm Kolaylığı</th><td class="speakable">5</td><td class="speakable">3</td><td class="speakable">2</td></tr><tr><th scope="row" class="speakable">TOPLAM PUAN (/25)</th><td class="speakable">✓ 24 / 25 (Seçildi)</td><td class="speakable">19 / 25</td><td class="speakable">18 / 25</td></tr></tbody></table></div>
+<p class="tbl-caption speakable">Tablo 2. Kadıköy Belediyesi Web Sitesinde İncelenen 3 Kritik Sayfa ve Referans Kıyas Özeti</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">No</th><th scope="col">Sayfa Türü ve URL</th><th scope="col">İnceleme Kapsamı</th><th scope="col">Referans (YÖK) vs. Kadıköy</th></tr></thead><tbody><tr><th scope="row" class="speakable">1</th><td class="speakable">Ana Sayfa<br>https://www.kadikoy.bel.tr/</td><td class="speakable">Üst navigasyon (94 link), kontrast, başlık yapısı, slider ve alt metinler</td><td class="speakable">WAVE AIM: 9.4 vs. 4.9<br>Kontrast Hatası: 0 vs. 27</td></tr><tr><th scope="row" class="speakable">2</th><td class="speakable">Başkana Mesaj Formu<br>https://www.kadikoy.bel.tr/baskana-mesaj</td><td class="speakable">9 alanlı vatandaş başvuru formu: etiketler, odak, Dosya Seç, doğrulama (Prototip)</td><td class="speakable">Üst Menü: 4 öğe vs. 94 link<br>WAVE Hata: 2 vs. 22</td></tr><tr><th scope="row" class="speakable">3</th><td class="speakable">Haber Detay (BuzzFest)<br>.../haber-detay/kis-festivali-buzzfest-basladi-6072</td><td class="speakable">İçerik okunabilirliği, başlık hiyerarşisi, 23 galeri görseli ve 47 sn video</td><td class="speakable">Alt Metin: %100 anlamlı<br>vs. .jpg / API URL dizeleri</td></tr></tbody></table></div>
+</section>
+<section id="bolum-2" aria-labelledby="bolum-2-h"><div class="sec-head"><h2 id="bolum-2-h" class="speakable">2. Kullanılan Erişilebilirlik Denetim Araçları ve Yöntem</h2><button type="button" class="sec-listen-btn" data-section="bolum-2" aria-label="2. Kullanılan Erişilebilirlik Denetim Araçları ve Yöntem bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Tek bir otomatik aracın ürettiği sayısal skora güvenmek erişilebilirlik denetiminde en sık yapılan metodolojik hatadır. Bu nedenle çalışmada üç tamamlayıcı otomatik araç, bir yarı-manuel odak haritalama aracı ve dört katmanlı manuel kullanıcı testi bir arada yürütülmüştür (Tablo 3). Genel 3 sayfa taraması 6 Aralık 2026&#x27;da Google Lighthouse ve WAVE ile gerçekleştirilmiş; aynı gün 3 sayfanın tamamında canlı klavye, %200–%400 reflow, kontrast, Chrome Erişilebilirlik Ağacı ve canlı Windows NVDA testleri uygulanmıştır. 7 Aralık 2026&#x27;da ise mevcut Başkana Mesaj sayfası ile geliştirilen prototip üzerinde ek olarak Deque axe-core v4.10.2 (WCAG 2.0/2.1/2.2 A/AA + Best Practice kural seti) ve resmi WAVE eklentisi çalıştırılarak Öncesi/Sonrası doğrulaması tamamlanmıştır.</p>
+<p class="tbl-caption speakable">Tablo 3. Çalışmada Kullanılan Erişilebilirlik Denetim Araçları ve Manuel Test Protokolü</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">Araç / Yöntem</th><th scope="col">Tür</th><th scope="col">Ölçtüğü Boyutlar</th><th scope="col">Uygulama Kapsamı</th></tr></thead><tbody><tr><th scope="row" class="speakable">Google Lighthouse<br>(PageSpeed Insights &amp; DevTools)</th><td class="speakable">Otomatik</td><td class="speakable">0–100 erişilebilirlik skoru, temel WCAG A/AA kontrolleri, dokunma hedefi, iframe başlığı</td><td class="speakable">YÖK Akademik (M/D), Kadıköy 3 sayfa (M/D) ve Prototip doğrulama (M/D)</td></tr><tr><th scope="row" class="speakable">WAVE v3.3.4.0<br>(WebAIM Eklenti &amp; Web)</th><td class="speakable">Otomatik +<br>Görsel</td><td class="speakable">Errors, Contrast Errors, Alerts, Features, Structure, Order, Styles OFF ve AIM (0–10)</td><td class="speakable">YÖK Akademik (5 sekme tam), Kadıköy 3 sayfa ve Prototip doğrulama</td></tr><tr><th scope="row" class="speakable">Deque axe-core v4.10.2<br>(WCAG A/AA Kural Motoru)</th><td class="speakable">Otomatik</td><td class="speakable">Sıfır yanlış pozitif ilkesiyle teknik HTML/ARIA ve kontrast ihlal düğümleri</td><td class="speakable">Başkana Mesaj mevcut site (8 ihlal) vs. Erişilebilir Prototip (0 ihlal)</td></tr><tr><th scope="row" class="speakable">Accessibility Insights<br>(Tab Stops Odak Haritası)</th><td class="speakable">Yarı-<br>Manuel</td><td class="speakable">Klavye gezinme sırasını görsel numaralı duraklarla haritalama ve atlanan öğeleri saptama</td><td class="speakable">Kadıköy Ana Sayfa ve Başkana Mesaj klavye odak kanıtları</td></tr><tr><th scope="row" class="speakable">Klavye Navigasyonu<br>(Tab / Shift+Tab / Enter / Esc)</th><td class="speakable">Manuel</td><td class="speakable">Açılır menü erişimi, Skip-Link, görünür odak halkası (:focus-visible), odak tuzağı</td><td class="speakable">Tüm referans, hedef ve prototip bileşenleri (fare kullanmadan)</td></tr><tr><th scope="row" class="speakable">Canlı Windows NVDA<br>+ Chrome Erişilebilirlik Ağacı</th><td class="speakable">Manuel</td><td class="speakable">Gerçek görme engelli deneyimi: buton adları, alt metin anlamı, sessiz form hataları</td><td class="speakable">Kadıköy 3 sayfa canlı sesli teyit (6 Aralık) + Prototip doğrulama</td></tr><tr><th scope="row" class="speakable">WebAIM Contrast Checker &amp;<br>%200–%400 (320px) Reflow</th><td class="speakable">Manuel +<br>Yardımcı</td><td class="speakable">WCAG 1.4.3 kontrast oranı (≥4.5:1), fotoğraf üstü okunabilirlik ve 320px yatay taşma</td><td class="speakable">Tüm buton, yer tutucu, fotoğraf üstü başlık ve mobil görünümler</td></tr></tbody></table></div>
+</section>
+<section id="bolum-3" aria-labelledby="bolum-3-h"><div class="sec-head"><h2 id="bolum-3-h" class="speakable">3. Tespit Edilen Erişilebilirlik Sorunları</h2><button type="button" class="sec-listen-btn" data-section="bolum-3" aria-label="3. Tespit Edilen Erişilebilirlik Sorunları bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<h3 class="speakable">3.1. Otomatik Denetim Bulguları ve Araç Çelişkilerinin Eleştirel Analizi</h3>
+<p class="speakable">Kadıköy Belediyesi&#x27;nin incelenen üç sayfasında elde edilen otomatik denetim sonuçları Tablo 4&#x27;te özetlenmiştir. Bulgular, otomatik araçların kendi aralarında bile çarpıcı biçimde çelişebildiğini göstermektedir:</p>
+<p class="tbl-caption speakable">Tablo 4. Kadıköy Belediyesi 3 Kritik Sayfa Otomatik Denetim Skorları ve Öne Çıkan Hatalar</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">İncelenen Sayfa</th><th scope="col">Lighthouse
+(Mobil / Masaüstü)</th><th scope="col">WAVE
+(Hata / Kontrast / Uyarı / AIM)</th><th scope="col">axe-core
+(v4.10.2)</th><th scope="col">Öne Çıkan Otomatik Bulgular</th></tr></thead><tbody><tr><th scope="row" class="speakable">1. Ana Sayfa</th><td class="speakable">93 / 93</td><td class="speakable">7 / 27 / 45<br>AIM: 4.9 / 10</td><td class="speakable">—</td><td class="speakable">H1 yok, &lt;main&gt; yok, H2→H5 atlama, 20 dosya adı (.jpg) alt metin, 27 kontrast hatası (#0094CF 3.42:1), 3 boş buton</td></tr><tr><th scope="row" class="speakable">2. Başkana Mesaj<br>Formu</th><td class="speakable">88 / 88</td><td class="speakable">22 / 5 / 13<br>AIM: 4.9 / 10</td><td class="speakable">4 kural /<br>8 ihlal</td><td class="speakable">WAVE: 6 eksik + 5 sahipsiz form etiketi, 9 boş buton, 4 boş link. LH: &#x27;label&#x27; GEÇTİ saydı! axe: 5 kontrast, frame-title, heading-order, target-size</td></tr><tr><th scope="row" class="speakable">3. Haber Detay<br>(BuzzFest)</th><td class="speakable">89 / 91</td><td class="speakable">16 / 1 / 31<br>AIM: 6.2 / 10</td><td class="speakable">—</td><td class="speakable">27 şüpheli alt metin (23 galeri görselinde alt = API URL&#x27;si), 9 boş paylaşım butonu, HTML5 video uyarısı, &lt;main&gt; yok; LH &#x27;image-alt&#x27; GEÇTİ!</td></tr></tbody></table></div>
+<ul class="report-list">
+<li class="speakable"><strong>Skor Çelişkisi (Lighthouse 88–93 vs. WAVE AIM 4.9–6.2):</strong> Google Lighthouse üç sayfaya da 88–93 arası yüksek puan vererek &#x27;neredeyse erişilebilir&#x27; izlenimi oluştururken, aynı sayfalarda WAVE AIM skoru 4.9–6.2/10 bandında kalmış ve sayfa başına 7 ile 22 arasında kritik hata tespit etmiştir (Şekil 3).</li>
+<li class="speakable"><strong>Varlık vs. Anlam Kör Noktası (Form Etiketleri &amp; Alt Metinler):</strong> Başkana Mesaj formundaki giriş kutularında id bulunmadığı için &lt;label for&gt; etiketleri alana bağlı değildir; ancak Lighthouse placeholder metnini erişilebilir ad kabul edip &#x27;label&#x27; testini GEÇTİ saymıştır. Benzer şekilde Haber Detay galerisindeki 23 görselin alt değeri 32 karakterlik rastgele API URL&#x27;si (https://kadikoyapi...jpeg) olmasına rağmen Lighthouse &#x27;image-alt&#x27; denetiminden tam puan vermiştir.</li>
+<li class="speakable"><strong>3. Parti Eklenti (Accessiblee) Yanılgısı — Kritik Bulgu:</strong> WAVE&#x27;in adsız hamburger (#toggleBtn), çerez kapatma (X) ve paylaşım butonlarında &#x27;Empty button&#x27; hatası verdiği noktalarda Lighthouse&#x27;un &#x27;button-name&#x27; testini geçmesinin sebebi S05 manuel DOM/Erişilebilirlik Ağacı incelemesiyle çözülmüştür: sitedeki Accessiblee eklentisi çalışma zamanında bu butonlara kelimesi kelimesine aria-label=&quot; button&quot; (boşluk + İngilizce &#x27;button&#x27;) enjekte etmektedir. Lighthouse boş olmayan bu dizgeyi geçerli ad saymakta; gerçek ekran okuyucu kullanıcısı ise anlamsız biçimde yalnızca &quot;button geçiş düğmesi basılı değil&quot; duymaktadır.</li>
+<li class="speakable"><strong>WAVE&#x27;in Dinamik İçerik Değişkenliği:</strong> Ana sayfadaki otomatik kayan slider nedeniyle WAVE farklı anlık taramalarda farklı sayılar üretmiştir (AIM 4.1 / 3.4 / 4.9; kontrast hatası 36 / 44 / 27). Ayrıca S04&#x27;te &#x27;olası yanlış pozitif&#x27; diye not edilen fotoğraf üstü beyaz başlıkların (Şekil 4) canlı manuel kontrolünde arka planda hiçbir karartma katmanı (scrim) olmadığı ve hatanın tamamen gerçek olduğu kanıtlanmıştır.</li>
+</ul>
+<figure class="report-fig"><img src="rapor-figs/fig03_kadikoy_celiski.png" alt="Sol tarafta Başkana Mesaj sayfasının Google Lighthouse Masaüstü 88 puan sonucu; sağ tarafta aynı sayfanın WAVE analizinde 22 hata, 5 kontrast hatası, 13 uyarı, AIM 4.9 skoru ve 6 eksik form etiketi detayı yan yana gösterilmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 3. Aynı sayfada (/baskana-mesaj) araç çelişkisi: Google Lighthouse 88/100 verirken WAVE 22 hata, 5 kontrast hatası ve 6 eksik form etiketi (AIM 4.9) saptamıştır.</figcaption></figure>
+<figure class="report-fig"><img src="rapor-figs/fig04_anasayfa_kontrast.png" alt="Sol panelde Kadıköy Belediyesi Ana Sayfa WAVE özetinde 7 hata, 27 kontrast hatası ve 45 uyarı; sağ panelde Sağlık Hizmetlerimiz ve İDEA Kadıköy kartlarında açık renk fotoğraf üstünde karartma olmadan duran beyaz başlıkların okunabilirlik sorunu gösterilmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 4. Kadıköy Belediyesi Ana Sayfa WAVE taraması (27 kontrast hatası, 45 uyarı) ve &#x27;Hizmetlerimiz&#x27; kartlarında karartmasız fotoğraf üstü düşük kontrastlı beyaz başlıklar.</figcaption></figure>
+<h3 class="speakable">3.2. Manuel ve Kullanıcı Odaklı Denetim Bulguları (Klavye, Zoom ve Canlı NVDA)</h3>
+<p class="speakable">Üç sayfanın tamamında fare kullanmadan klavye (Tab / Shift+Tab / Enter / Esc), Tab Stops odak haritalaması, 320px (%400) yakınlaştırma ve canlı Windows NVDA ekran okuyucu testleri yapılmış; otomatik araçların hiç yakalayamadığı altı kritik kullanım engeli belgelenmiştir (Şekil 5 ve Şekil 6):</p>
+<ul class="report-list">
+<li class="speakable">1. Klavyeye Tamamen Kapalı 36 Üst Menü Bağlantısı ve Skip-Link Yokluğu (WCAG 2.1.1, 2.4.1): KURUMSAL (12), KADIKÖY (9), HİZMETLER (5), İHALELER (5), BASIN (3) ve İLETİŞİM (2) olmak üzere 6 masaüstü açılır menüdeki 36 alt bağlantı yalnızca fareyle üzerine gelince çalışan Tailwind hidden group-hover:block sınıfıyla gizlenmiştir. aria-expanded/aria-haspopup bulunmadığından Tab + Enter ile hiçbir alt menü açılamamaktadır. Ayrıca &#x27;Ana İçeriğe Geç&#x27; (Skip-Link) bulunmadığından klavye kullanıcısı her sayfada tüm üst şeridi tek tek geçmek zorundadır.</li>
+<li class="speakable">2. Görünmez Form Odakları, Zıplayan E-Posta Etiketi ve Atlanan &#x27;Dosya Seç&#x27; (WCAG 2.4.7, 2.1.1, 3.3.2): Başkana Mesaj formundaki 6 metin kutusunun tamamında focus:outline-none nedeniyle odak halkası tamamen şeffaftır (outline: 1.6px solid rgba(0,0,0,0)). &#x27;E-Posta Adresi&#x27; etiketi &lt;label for=&quot;email&quot;&gt; taşımasına karşın formun kendi kutusunda id olmadığı için tıklandığında odak sayfanın en altındaki footer e-bülten kutusuna (id=&quot;email&quot;) zıplamaktadır. Dosya yükleme kutusu (&lt;input id=&quot;custom-input&quot; type=&quot;file&quot;&gt;) display: none ile gizlendiğinden klavye Tab sırası 7. duraktan (Mesaj) doğrudan reCAPTCHA&#x27;ya atlayıp dosya yüklemeyi erişilmez kılmaktadır.</li>
+<li class="speakable"><strong>3. Boş Form Gönderiminde 7 Sessiz Hata ve Yanlış Odak Sıçraması (WCAG 3.3.1, 4.1.3):</strong> Form boş gönderildiğinde ekranda 7 kırmızı &#x27;Zorunlu Alan&#x27; uyarısı belirmekte, ancak hiçbir role=&quot;alert&quot;, aria-live, aria-invalid veya aria-describedby tanımlı olmadığından NVDA sıfır sesli anons vermektedir. Daha da kötüsü odak ilk hatalı alan (Ad) yerine 7. alana (Mesaj) sıçramaktadır. Ayrıca form yönergesi &#x27;tüm alanları doldurunuz&#x27; derken E-Posta boş bırakıldığında hata vermemekte, klavyeyle erişilemeyen Dosya alanı ise hata üretmektedir.</li>
+<li class="speakable"><strong>4. Canlı Windows NVDA Sesli Doğrulaması (6 Aralık 2026):</strong> Üç sayfa Windows NVDA ile canlı dinlenerek şu dört kritik deneyim birebir doğrulanmıştır: (i) Ana Sayfa&#x27;da H1 başlığı bulunmadığı, (ii) Accessiblee eklentisinin bozduğu butonların &#x27;button geçiş düğmesi basılı değil&#x27; biçiminde okunduğu, (iii) Dosya Seç&#x27;in Tab&#x27;da hiç okunmadan atlandığı ve 7 form hatasının sessiz geçildiği, (iv) Haber Detay galerisinde 23 görselin tam API URL&#x27;sinin harf harf seslendirildiği.</li>
+<li class="speakable">5. Kontrast, 320px Reflow Taşmaları, Altyazısız Video ve Durdurulamayan Slider (WCAG 1.4.3, 1.4.10, 1.2.2, 2.2.2): 17 adet &#x27;Detaylı Bilgi için Tıklayınız&#x27; butonu ve çerez onay butonu #0094CF/beyaz kombinasyonuyla 3.42:1 kontrastta, form placeholder&#x27;ları #9CA3AF/beyaz ile 2.54:1 kontrastta kalmaktadır. 320px genişlikte Accessiblee hızlı erişim butonları ekran dışına, reCAPTCHA kutusu ise form kapsayıcısından 12px dışarı taşmaktadır. Haber Detay&#x27;daki 47 saniyelik HTML5 videoda &lt;track&gt; altyazı ve metin dökümü yoktur; Ana Sayfa&#x27;daki 14 ve 4 slaytlık iki otomatik Swiper slider&#x27;da durdur/duraklat butonu bulunmamaktadır.</li>
+<li class="speakable"><strong>6. Bilişsel Yük ve Bilgi Mimarisi Karmaşası (WCAG 3.2.3):</strong> YÖK Akademik&#x27;in 4 öğeli sade üst alanına karşılık Kadıköy Belediyesi &lt;header&gt; içinde 94 bağlantı barındırmakta; Ana Sayfa ve Haber Detay&#x27;da &lt;main&gt; landmark&#x27;ı ve ekmek kırıntısı bulunmamakta; çerez penceresi role=&quot;dialog&quot; ve aria-modal=&quot;true&quot; taşımamaktadır.</li>
+</ul>
+<figure class="report-fig"><img src="rapor-figs/fig05_tabstops.png" alt="Sol görselde Kadıköy Ana Sayfa üst menüsündeki numaralı klavye odak durakları ve klavyeyle açılmayan 6 açılır menü açıklaması; sağ görselde Başkana Mesaj formunda görünmez odak halkası, E-Posta etiketinin bültene zıplaması ve Dosya Seç alanının atlanması işaretlenmiştir." loading="lazy">
+<figcaption class="speakable">Şekil 5. Accessibility Insights Tab Stops klavye odak haritası: Ana Sayfa&#x27;da Skip-Link yokluğu ve 36 kapalı menü linki (sol); Başkana Mesaj&#x27;da şeffaf odak, footer&#x27;a zıplayan E-Posta etiketi ve atlanan Dosya Seç (sağ).</figcaption></figure>
+<figure class="report-fig"><img src="rapor-figs/fig06_form_video.png" alt="Sol görselde form boş gönderildiğinde çıkan 7 kırmızı Zorunlu Alan metni ve odağın 7. alan olan Mesaj kutusuna zıplaması; sağ görselde BuzzFest haber detay sayfasındaki 47 saniyelik altyazısız HTML5 video oynatıcısı görülmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 6. Başkana Mesaj boş gönderimde NVDA&#x27;da duyulmayan 7 kırmızı &#x27;Zorunlu Alan&#x27; hatası ve Mesaj kutusuna sıçrayan odak (sol); Haber Detay&#x27;da altyazısız (&lt;track&gt; yok) 47 sn HTML5 video (sağ).</figcaption></figure>
+</section>
+<section id="bolum-4" aria-labelledby="bolum-4-h"><div class="sec-head"><h2 id="bolum-4-h" class="speakable">4. Sorunların Kullanıcılar Üzerindeki Etkileri ve WCAG ile İlişkileri</h2><button type="button" class="sec-listen-btn" data-section="bolum-4" aria-label="4. Sorunların Kullanıcılar Üzerindeki Etkileri ve WCAG ile İlişkileri bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Otomatik (Lighthouse, WAVE, axe-core) ve manuel (klavye, reflow, kontrast, NVDA) denetimlerden elde edilen tüm bulgular, WCAG 2.1/2.2 standartlarının dört temel ilkesi olan POUR — Algılanabilirlik (Perceivable), Kullanılabilirlik (Operable), Anlaşılabilirlik (Understandable) ve Sağlamlık (Robust) çerçevesinde sınıflandırılmıştır. İncelenen 12 temel WCAG başarı kriterinden 11&#x27;inde somut ihlal saptanmış (yalnızca 3.1.1 Sayfanın Dili Türkçe tarayıcıda &lt;html lang=&quot;tr&quot;&gt; ile sağlanmıştır, ancak Accessiblee&#x27;nin enjekte ettiği İngilizce &#x27;button&#x27; eki 3.1.2 yerel dil tutarlılığını zedelemektedir). Tablo 5, her sorunun WCAG kriteri, tespit kaynağı, öncelik düzeyi ve gerçek kullanıcı gruplarına etkisini topluca göstermektedir.</p>
+<p class="tbl-caption speakable">Tablo 5. Kadıköy Belediyesi Bulgularının WCAG 2.1/2.2 (POUR) Eşleştirmesi ve Kullanıcı Gruplarına Etkisi</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">POUR İlkesi</th><th scope="col">WCAG Kriteri</th><th scope="col">Tespit Edilen Sorun (Kaynak)</th><th scope="col">Etkilenen Kullanıcı Grupları ve Somut Etki</th><th scope="col">Öncelik</th></tr></thead><tbody><tr><th scope="row" class="speakable">Algılanabilirlik</th><td class="speakable">1.1.1 Metin Dışı İçerik (A)</td><td class="speakable">Ana sayfada 20 dosya adı (.jpg), haber galerisinde 23 API URL&#x27;si alt metin (WAVE + NVDA; LH geçti)</td><td class="speakable">Görme engelliler: Ekran okuyucu rastgele URL okuyarak haberi anlaşılmaz kılar.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Algılanabilirlik</th><td class="speakable">1.2.2 Altyazılar (A)</td><td class="speakable">Haber Detay&#x27;daki 47 sn HTML5 videoda &lt;track&gt; altyazı ve metin dökümü yok (WAVE + Manuel)</td><td class="speakable">İşitme engelliler ve sesi kapalı izleyenler video içeriğine erişemez.</td><td class="speakable">Yüksek</td></tr><tr><th scope="row" class="speakable">Algılanabilirlik</th><td class="speakable">1.3.1 Bilgi ve İlişkiler (A)</td><td class="speakable">Ana sayfada H1 ve &lt;main&gt; yok, H2→H5 atlama; 6 form etiketi kutuya bağlı değil (LH + WAVE + Manuel)</td><td class="speakable">Ekran okuyucu kullanıcıları başlıkla gezinemez ve alan etiketlerini duyamaz.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Algılanabilirlik</th><td class="speakable">1.4.3 Kontrast (AA)</td><td class="speakable">#0094CF/beyaz 3.42:1 (17 buton), karartmasız fotoğraf üstü başlık, 2.54:1 placeholder (LH + WAVE + axe + Manuel)</td><td class="speakable">Az görenler, renk körleri, yaşlılar ve güneş altında mobil kullanıcılar metinleri okuyamaz.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Algılanabilirlik</th><td class="speakable">1.4.10 Reflow (AA)</td><td class="speakable">320px (%400 zoom) genişlikte Accessiblee hızlı butonları ve reCAPTCHA (+12px) dışarı taşıyor (Manuel)</td><td class="speakable">Ekran büyüteci kullanan az gören kullanıcılar yatay kaydırma ve kırpılma yaşar.</td><td class="speakable">Orta</td></tr><tr><th scope="row" class="speakable">Kullanılabilirlik</th><td class="speakable">2.1.1 Klavye (A)</td><td class="speakable">6 üst menüde 36 alt link yalnız hover ile açılıyor; Dosya Seç Tab&#x27;da atlanıyor (Yalnız Manuel!)</td><td class="speakable">Motor engelliler, klavye/anahtar cihaz kullanıcıları alt sayfalara ve dosya yüklemeye ulaşamaz.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Kullanılabilirlik</th><td class="speakable">2.2.2 Duraklat / Durdur (A)</td><td class="speakable">14 ve 4 slaytlık 2 otomatik Swiper slider&#x27;da durdurma kontrolü yok (Yalnız Manuel)</td><td class="speakable">DEHB/bilişsel güçlük yaşayanlar ve ekran büyüteci kullanıcıları içeriği okuyamaz.</td><td class="speakable">Orta</td></tr><tr><th scope="row" class="speakable">Kullanılabilirlik</th><td class="speakable">2.4.1 Blokları Atlama (A)</td><td class="speakable">Hiçbir sayfada &#x27;Ana İçeriğe Geç&#x27; (Skip-Link) yok (Manuel + Tab Stops)</td><td class="speakable">Klavye ve ekran okuyucu kullanıcıları her sayfada 94 bağlantılı üst şeridi geçmek zorunda.</td><td class="speakable">Yüksek</td></tr><tr><th scope="row" class="speakable">Kullanılabilirlik</th><td class="speakable">2.4.7 Odak Görünürlüğü (AA)</td><td class="speakable">6 form kutusunda focus:outline-none nedeniyle odak halkası tamamen şeffaf (Yalnız Manuel)</td><td class="speakable">Gören klavye kullanıcıları hangi form kutusunda olduklarını takip edemez.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Kullanılabilirlik</th><td class="speakable">2.5.8 Hedef Boyutu (AA, 2.2)</td><td class="speakable">Ekmek kırıntısındaki &#x27;Home Icon&#x27; (14px) ve küçük paylaşım ikonları 24×24px sınırının altında (LH + axe)</td><td class="speakable">El titremesi/motor engeli olanlar ve tek elle mobil kullananlar hedeflere basamaz.</td><td class="speakable">Orta</td></tr><tr><th scope="row" class="speakable">Anlaşılabilirlik</th><td class="speakable">3.2.3 Tutarlı Gezinme (AA)</td><td class="speakable">94 bağlantılı yoğun üst menü, tutarsız form zorunluluk yönergesi, ekmek kırıntısı eksikliği (Manuel)</td><td class="speakable">Bilişsel/öğrenme güçlüğü yaşayanlar, yaşlılar ve ilk kez gelen vatandaşlar yön kaybeder.</td><td class="speakable">Orta</td></tr><tr><th scope="row" class="speakable">Anlaşılabilirlik</th><td class="speakable">3.3.1 Hata Tanımlama &amp;<br>3.3.2 Etiketler (A)</td><td class="speakable">6 alanda id yok, E-Posta etiketi footer&#x27;a zıplıyor, boş gönderimde odak 7. alana kaçıyor (WAVE + Manuel)</td><td class="speakable">Ekran okuyucu, sesli komut ve bilişsel güçlük yaşayan kullanıcılar formu tamamlayamaz.</td><td class="speakable">Kritik</td></tr><tr><th scope="row" class="speakable">Sağlamlık</th><td class="speakable">4.1.2 Ad, Rol, Değer (A) &amp;<br>4.1.3 Durum Mesajları (AA)</td><td class="speakable">Accessiblee sahte &#x27; button&#x27; etiketi, başlıksız harita iframe, rolesüz çerez modalı, 7 sessiz form hatası (WAVE + axe + NVDA)</td><td class="speakable">Yardımcı teknoloji kullanıcıları yalnızca &#x27;button geçiş düğmesi&#x27; duyar, 7 hatadan habersiz kalır.</td><td class="speakable">Kritik</td></tr></tbody></table></div>
+<p class="speakable">Kullanıcı Grubu Bazlı Etki Özeti: Bulgular tek bir grubu değil, beş farklı kullanıcı grubunu eşzamanlı etkilemektedir: (1) Görme engelli / NVDA kullanıcıları bozuk buton adları, 23 API URL alt metni ve 7 sessiz form hatasıyla e-belediye başvurusunu tamamlayamamaktadır; (2) Motor engelli / klavye kullanıcıları 36 kapalı üst menü bağlantısı, Skip-Link yokluğu ve atlanan Dosya Seç nedeniyle sitenin büyük bölümüne hiç girememektedir; (3) Az gören ve renk körü kullanıcılar 3.42:1 buton kontrastı, karartmasız fotoğraf başlıkları, 2.54:1 yer tutucu ve şeffaf odak halkası yüzünden arayüzü seçememektedir; (4) İşitme engelli vatandaşlar altyazısız haber videosundan mahrum kalmakta; (5) Bilişsel zorluk yaşayan ve yaşlı kullanıcılar 94 bağlantılı üst şerit, durdurulamayan 14 slaytlık slider ve tutarsız form yönergeleriyle yüksek bilişsel yük altında kalmaktadır.</p>
+</section>
+<section id="bolum-5" aria-labelledby="bolum-5-h"><div class="sec-head"><h2 id="bolum-5-h" class="speakable">5. Teknik Çözüm Önerileri</h2><button type="button" class="sec-listen-btn" data-section="bolum-5" aria-label="5. Teknik Çözüm Önerileri bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Tespit edilen erişilebilirlik sorunlarının neredeyse tamamı ağır mimari değişiklikler değil, doğrudan HTML5 anlamsal yapısı, CSS tasarım değişkenleri ve WAI-ARIA niteliklerinde yapılacak net, sürdürülebilir ve düşük maliyetli düzenlemelerle çözülebilmektedir. Aşağıda Kadıköy Belediyesi web sitesinin geneli için önceliklendirilmiş somut teknik iyileştirmeler mevcut hatalı kod ile karşılaştırmalı sunulmuştur:</p>
+<h3 class="speakable">5.1. Klavye Erişimli Açılır Menüler (WCAG 2.1.1) ve Erişilebilir Dosya Seç (WCAG 2.1.1 / 2.4.7)</h3>
+<div class="code-grid"><div class="code-box bad"><div class="code-hdr">✕ Mevcut Hatalı Kod</div><pre><code>&lt;li class=&quot;group&quot;&gt;
+  &lt;a&gt;KURUMSAL&lt;/a&gt;
+  &lt;ul class=&quot;hidden group-hover:block&quot;&gt;...&lt;/ul&gt;
+&lt;/li&gt;
+
+&lt;!-- Dosya Sec Tab&#x27;da atlaniyor --&gt;
+&lt;input id=&quot;custom-input&quot; type=&quot;file&quot; class=&quot;hidden&quot;&gt;
+&lt;label for=&quot;custom-input&quot;&gt;Dosya Sec&lt;/label&gt;</code></pre></div><div class="code-box good"><div class="code-hdr">✓ Önerilen Erişilebilir Kod</div><pre><code>&lt;li class=&quot;has-dropdown&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot;
+          aria-controls=&quot;menu-kurumsal&quot;&gt;KURUMSAL&lt;/button&gt;
+  &lt;ul id=&quot;menu-kurumsal&quot; hidden&gt;...&lt;/ul&gt;
+&lt;/li&gt;
+
+&lt;!-- sr-only + :focus-within ile tam klavye erisimi --&gt;
+&lt;label class=&quot;file-drop&quot; for=&quot;bm-dosya&quot;&gt;
+  &lt;input id=&quot;bm-dosya&quot; type=&quot;file&quot; class=&quot;sr-only&quot;&gt;
+  &lt;span&gt;Dosya Sec&lt;/span&gt;
+&lt;/label&gt;</code></pre></div></div>
+<p class="speakable">Açılır menü butonlarına Enter/Space ile açma, ArrowDown/Up ile alt öğeler arasında gezinme ve Esc ile kapatıp odağı tetikleyici butona döndürme olayları eklenir. Dosya yüklemede display: none yerine görsel olarak gizli ama odaklanabilir .sr-only sınıfı ve kapsayıcıda :focus-within çerçevesi kullanılır.</p>
+<h3 class="speakable">5.2. Başkana Mesaj Form Etiketleri, Canlı Hata Özeti ve Odak Yönetimi (WCAG 3.3.1 / 3.3.2 / 4.1.3)</h3>
+<div class="code-grid"><div class="code-box bad"><div class="code-hdr">✕ Mevcut Hatalı Kod</div><pre><code>&lt;label for=&quot;name&quot;&gt;Ad&lt;/label&gt;
+&lt;input name=&quot;name&quot; placeholder=&quot;Ad&quot;
+       class=&quot;focus:outline-none&quot;&gt;
+
+&lt;!-- E-Posta footer bultenine zipliyor --&gt;
+&lt;label for=&quot;email&quot;&gt;E-Posta Adresi&lt;/label&gt;
+&lt;input name=&quot;email&quot;&gt;
+&lt;!-- Hata anonsu yok --&gt;
+&lt;span class=&quot;text-red-500&quot;&gt;Zorunlu Alan&lt;/span&gt;</code></pre></div><div class="code-box good"><div class="code-hdr">✓ Önerilen Erişilebilir Kod</div><pre><code>&lt;div id=&quot;hata-ozeti&quot; role=&quot;alert&quot; tabindex=&quot;-1&quot; hidden&gt;&lt;/div&gt;
+&lt;label for=&quot;bm-ad&quot;&gt;Ad &lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;input id=&quot;bm-ad&quot; name=&quot;ad&quot; autocomplete=&quot;given-name&quot;
+       required aria-required=&quot;true&quot;
+       aria-describedby=&quot;bm-ad-hata&quot;&gt;
+&lt;p id=&quot;bm-ad-hata&quot; class=&quot;field-err&quot; hidden&gt;&lt;/p&gt;
+
+&lt;!-- Benzersiz ID (footer: bulten-eposta) --&gt;
+&lt;label for=&quot;bm-eposta&quot;&gt;E-Posta Adresi *&lt;/label&gt;
+&lt;input id=&quot;bm-eposta&quot; type=&quot;email&quot; required&gt;</code></pre></div></div>
+<p class="speakable">Boş veya hatalı gönderimde tüm hatalı alanlara aria-invalid=&quot;true&quot; atanır, formun üstünde role=&quot;alert&quot; canlı özet kutusu (her hatadan ilgili alana atlayan bağlantılarla) açılır ve focus() ile odak otomatik olarak ilk hatalı alana (Ad) taşınır. Ayrıca Tailwind&#x27;deki focus:outline-none kaldırılarak :focus-visible { outline: 3px solid #162B7B; outline-offset: 2px; } tanımlanır.</p>
+<h3 class="speakable">5.3. Renk Kontrastı, Fotoğraf Karartması (WCAG 1.4.3) ve Adsız Buton Temizliği (WCAG 4.1.2)</h3>
+<div class="code-grid"><div class="code-box bad"><div class="code-hdr">✕ Mevcut Hatalı Kod</div><pre><code>/* 3.42:1 (WCAG AA Kaldi) */
+--color-primary-300: #0094CF;
+/* Placeholder 2.54:1 */
+input::placeholder { color: #9CA3AF; }
+
+&lt;!-- Accessiblee sahte &quot; button&quot; basiyor --&gt;
+&lt;button id=&quot;toggleBtn&quot; aria-label=&quot; button&quot;&gt;&lt;/button&gt;</code></pre></div><div class="code-box good"><div class="code-hdr">✓ Önerilen Erişilebilir Kod</div><pre><code>/* Site geneli AA: 5.00:1 | Prototip AA+: 6.02:1 */
+--color-primary: #0077A8; /* Prototipte: #00699A */
+input::placeholder { color: #525C6B; } /* 6.76:1 */
+.kart-baslik { background: linear-gradient(
+  to top, rgba(0,0,0,.78), rgba(0,0,0,0)); }
+
+&lt;button id=&quot;toggleBtn&quot; aria-label=&quot;Ana menuyu ac&quot;
+        aria-expanded=&quot;false&quot; aria-controls=&quot;nav&quot;&gt;&lt;/button&gt;</code></pre></div></div>
+<p class="speakable">Renk Köprüsü Notu: Tek bir CSS renk değişkeninin #0094CF (3.42:1) değerinden site geneli minimum WCAG AA eşiği olan #0077A8 (5.00:1) değerine çekilmesiyle ana sayfadaki 17 &#x27;Detaylı Bilgi&#x27; butonu ve çerez onay butonu anında düzelmektedir; Bölüm 7&#x27;deki prototipimizde kontrast konforunu bir kademe daha yükselterek kurumsal mavi karakterini koruyan #00699A (6.02:1) ve ana lacivert #162B7B (12.42:1 AAA) tercih edilmiştir.</p>
+<p class="speakable">5.4. Diğer Site Geneli Teknik İyileştirmeler (WCAG 1.1.1, 1.2.2, 1.3.1, 2.2.2, 2.4.1, 4.1.2): • Skip-Link &amp; Landmark: Sayfa başına &lt;a class=&quot;skip-link&quot; href=&quot;#ana-icerik&quot;&gt;Ana içeriğe geç&lt;/a&gt; ve &lt;main id=&quot;ana-icerik&quot; tabindex=&quot;-1&quot;&gt; eklenmeli; Ana Sayfa&#x27;ya tek &lt;h1 class=&quot;sr-only&quot;&gt;Kadıköy Belediyesi&lt;/h1&gt; konularak H2→H5 atlamaları H2→H3 yapılmalıdır. • Alt Metinler &amp; Medya: Haber galerisinde alt={gorsel.url} yerine zorunlu alt={gorsel.aciklama}, dekoratif görsellerde alt=&quot;&quot; kullanılmalı; HTML5 videolara &lt;track kind=&quot;captions&quot; src=&quot;buzzfest.tr.vtt&quot; srclang=&quot;tr&quot; label=&quot;Türkçe&quot; default&gt; ve yazılı döküm eklenmelidir. • Slider, Harita &amp; Çerez Modalı: Swiper slider&#x27;lara &lt;button aria-pressed=&quot;false&quot;&gt;Kaydırmayı durdur&lt;/button&gt; ve @media (prefers-reduced-motion: reduce) desteği; Google Haritalar&#x27;a açıklayıcı title; çerez penceresine role=&quot;dialog&quot; aria-modal=&quot;true&quot; eklenmeli ve Accessiblee&#x27;nin otomatik aria-label enjeksiyonu tamamen devre dışı bırakılmalıdır.</p>
+</section>
+<section id="bolum-6" aria-labelledby="bolum-6-h"><div class="sec-head"><h2 id="bolum-6-h" class="speakable">6. İşletmesel ve Kurumsal Çözüm Önerileri</h2><button type="button" class="sec-listen-btn" data-section="bolum-6" aria-label="6. İşletmesel ve Kurumsal Çözüm Önerileri bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Web erişilebilirliği tek seferlik bir kod güncellemesi değildir; yeni bir haber, duyuru veya e-belediye formu yayımlandığında aynı hataların tekrar etmemesi için kurumsal yönetişim şarttır. Kadıköy Belediyesi&#x27;nin kendi denetim bulgularına doğrudan bağlanan 6 maddelik kurumsal dönüşüm planı aşağıda sunulmuştur:</p>
+<ul class="report-list">
+<li class="speakable"><strong>1. Kurumsal Erişilebilirlik Politikası ve Standart Taahhüdü (WCAG 2.1 AA):</strong> Bilgi İşlem Müdürlüğü ile Basın-Yayın ve Halkla İlişkiler birimlerini bağlayan resmi bir Dijital Erişilebilirlik Politikası yayımlanarak tüm belediye kanallarında WCAG 2.1 Seviye AA uyumu resmileştirilmelidir. Canlı NVDA testinde &#x27;button geçiş düğmesi basılı değil&#x27; hatası üreten ve Lighthouse skorlarını yanıltan 3. parti overlay eklenti (Accessiblee) yaklaşımı kalıcı çözüm yerine geçmeyecek biçimde sınırlandırılmalı; kaynak kod ve şablon düzeyinde erişilebilirlik esas alınmalıdır.</li>
+<li class="speakable"><strong>2. Rol Bazlı Çalışan, Geliştirici ve İçerik Editörü Eğitimi:</strong> Haber/duyuru girişi yapan editörlere anlamlı alt metin yazımı, .vtt altyazı ekleme ve doğru başlık hiyerarşisi; yazılım/form geliştiricilere ise klavye odak yönetimi, WAI-ARIA rolleri (4.1.2), form etiket bağlantıları ve canlı hata bildirimleri (3.3.1, 4.1.3) konusunda uygulamalı eğitim verilmelidir. Eğitimler yılda en az 2 kez yenilenmeli ve yeni personel oryantasyonuna zorunlu modül olarak eklenmelidir.</li>
+<li class="speakable"><strong>3. CMS (İçerik Yönetim Sistemi) Zorunlu Kontrol Kapıları:</strong> İnsan hatasını üretim aşamasında önlemek için CMS&#x27;te dört otomatik kapı kurulmalıdır: (i) .jpg/.jpeg/.png/.webp dosya adı veya http(s):// URL içeren metinlerin alt alanı olarak kaydedilmesinin engellenmesi ve dekoratif görsel seçeneği sunulması, (ii) yayın öncesi H1 eksikliği veya H2→H5 atlamalarında otomatik uyarı, (iii) kurumsal tema paletinde 4.5:1 altındaki tonların (#0094CF gibi) kilitlenmesi, (iv) video yükleme ekranında .vtt altyazı dosyası eklemeye yönelik zorunlu hatırlatıcı adım.</li>
+<li class="speakable"><strong>4. Periyodik Hibrit Denetim Süreci (6 Aylık Takvim):</strong> Yalnızca Lighthouse puanına güvenmek .jpg alt metinlerini, sahipsiz form etiketlerini ve klavyeye kapalı menüleri gözden kaçırmaktadır. Bu nedenle 6 ayda bir otomatik tarama (Lighthouse + WAVE + axe-core) + klavye navigasyonu + canlı ekran okuyucu (NVDA) testlerinden oluşan hibrit denetim takvimi işletilmeli; yeni vatandaş formları yayın öncesi erişilebilirlik onay kapısından geçirilmelidir.</li>
+<li class="speakable"><strong>5. Şeffaf Erişilebilirlik Beyanı ve 444 55 22 Entegreli Geri Bildirim SLA&#x27;sı:</strong> Web sitesinin altbilgisinde (footer) görünür bir &#x27;Erişilebilirlik Beyanı&#x27; sayfası yayımlanarak mevcut WCAG 2.1 AA uyum durumu, bilinen kısıtlar ve son denetim tarihi paylaşılmalıdır. Erişilebilir bir geri bildirim formu belediyenin 444 55 22 çağrı merkeziyle entegre edilmeli ve vatandaş bildirimlerine en geç 5–10 iş günü içinde somut geri dönüş sağlanan hizmet seviyesi anlaşması (SLA) tanımlanmalıdır.</li>
+<li class="speakable"><strong>6. Dijital Erişilebilirlik Sorumlusu ve Satın Alma / İhale Şartnamesi:</strong> Belediye bünyesinde süreç takibinden sorumlu bir Dijital Erişilebilirlik Sorumlusu görevlendirilmelidir. Dışarıdan alınan web sitesi, portal, e-belediye formu ve mobil uygulama ihalelerine WCAG 2.1 AA uyumluluk şartı ile teslim öncesi klavye + NVDA kullanıcı kabul testi zorunluluğu eklenmeli; kabul kriterleri doğrulanmadan hakediş/kapanış onayı verilmemelidir.</li>
+</ul>
+<p class="tbl-caption speakable">Tablo 6. Kadıköy Belediyesi İçin 12 Aylık Uygulanabilir Kurumsal Yol Haritası</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">Dönem</th><th scope="col">Hedeflenen Kurumsal &amp; Teknik Adımlar</th><th scope="col">Sorumlu Birim</th><th scope="col">Başarı Göstergesi (KPI)</th></tr></thead><tbody><tr><th scope="row" class="speakable">0–3 Ay<br>(Hızlı Kazanım)</th><td class="speakable">Accessiblee sahte etiketinin kapatılması; tema rengi (#0077A8/#00699A), Başkana Mesaj formu ve üst menü düzeltmeleri; Footer Erişilebilirlik Beyanı yayını</td><td class="speakable">Bilgi İşlem Müdürlüğü</td><td class="speakable">Başkana Mesaj Lighthouse ≥98, WAVE 0 hata, 6/6 klavye menüsü</td></tr><tr><th scope="row" class="speakable">3–6 Ay<br>(Altyapı &amp; Eğitim)</th><td class="speakable">CMS zorunlu kontrol kapılarının (.jpg/URL alt engeli, başlık, kontrast, .vtt) devreye alınması; editör ve yazılımcı eğitimleri; 444 55 22 SLA entegrasyonu</td><td class="speakable">Bilgi İşlem + Basın-Yayın + İK</td><td class="speakable">Yeni haber/görsellerde %100 anlamlı alt metin; ≤10 iş günü dönüş</td></tr><tr><th scope="row" class="speakable">6–12 Ay<br>(Sürdürülebilirlik)</th><td class="speakable">Dijital Erişilebilirlik Politikasının ve ihale/hakediş WCAG AA + NVDA kabul şartının yürürlüğe girmesi; ilk 6 aylık hibrit denetim raporunun yayımlanması</td><td class="speakable">Üst Yönetim + Dijital Erişilebilirlik Sorumlusu</td><td class="speakable">Tüm yeni dijital ihalelerde %100 WCAG AA kabul testi</td></tr></tbody></table></div>
+</section>
+<section id="bolum-7" aria-labelledby="bolum-7-h"><div class="sec-head"><h2 id="bolum-7-h" class="speakable">7. Varsa Geliştirilen Örnek Uygulama</h2><button type="button" class="sec-listen-btn" data-section="bolum-7" aria-label="7. Varsa Geliştirilen Örnek Uygulama bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Proje yönergesinde önerilen &#x27;Küçük Uygulama&#x27; aşaması, yalnızca hata raporlamakla kalmayıp gerçekçi bir kamu arayüzünün kurumsal kimliği bozulmadan tam erişilebilir yapılabileceğini kanıtlamak amacıyla eksiksiz olarak geliştirilmiştir. En yoğun hata barındıran (WAVE 22 hata, 5 kontrast hatası, 6 kopuk etiket, görünmez odak, klavyeye kapalı 36 menü linki ve atlanan Dosya Seç) iki kritik bileşen — Üst Navigasyon Menüsü ve Başkana Mesaj Formu — hiçbir harici CDN veya 3. parti erişilebilirlik eklentisi (overlay) kullanılmadan, %100 internetsiz (offline) çalışan temiz HTML5, CSS3, JavaScript ve WAI-ARIA ile sıfırdan yeniden kodlanmıştır.</p>
+<p class="speakable">Çevrimiçi Canlı Erişim: Sunum sonrasında öğretim üyesinin ve okuyucuların prototipi kurulum veya ZIP açma zahmeti olmadan doğrudan tarayıcıda deneyimleyebilmesi için prototip ücretsiz GitHub Pages üzerinde canlıya alınmıştır: https://kacmazme22.github.io/kadikoy-erisilebilir-prototip/  (Kaynak kod: GitHub Deposu). Sayfanın sol alt köşesinde yer alan dahili &quot;Ne Yaptık? (9 Düzeltme)&quot; diyaloğu ve &quot;İşaretçileri Aç&quot; modu sayesinde sayfa üzerinde yapılan her iyileştirme ilgili bileşenin hemen yanında dinamik olarak incelenebilmektedir (Şekil 7).</p>
+<h3 class="speakable">7.1. Özgün Kurumsal Tasarım ve 9 Temel Erişilebilirlik İyileştirmesi</h3>
+<p class="speakable">Prototip, Kadıköy Belediyesi&#x27;nin özgün görsel dilini (Trebuchet MS tipografi, #111F28 koyu üst/alt şerit, resmi Kadıköy Belediyesi, Atatürk imzası ve Başkan görselleri, 8 öğeli üst menü ve 3 sütunlu yerleşim) birebir korurken yalnızca erişilebilirliği engelleyen tasarım ve kod kusurlarını gidermiştir:</p>
+<ul class="report-list">
+<li class="speakable"><strong>1. Örtüşmeyen Skip-Link (WCAG 2.4.1):</strong> İlk Tab durağında üst şeridi örtmeden görünür olan &#x27;Ana içeriğe geç&#x27; bağlantısı odağı doğrudan &lt;main id=&quot;ana-icerik&quot;&gt; bölgesine taşır.</li>
+<li class="speakable"><strong>2. 6/6 Klavye Erişimli Açılır Üst Menü (WCAG 2.1.1, 4.1.2):</strong> KURUMSAL, KADIKÖY, BİRİMLERİMİZ, HİZMETLER, İHALELER ve İLETİŞİM menüleri &lt;button aria-expanded aria-controls&gt; ile Tab, Enter, Space, ArrowDown/Up ve Esc (odak dönüşü) destekler.</li>
+<li class="speakable"><strong>3. Anlamsal Landmark, Ekmek Kırıntısı ve Kesintisiz H1→H2→H3 (WCAG 1.3.1, 2.4.6):</strong> &lt;header&gt;, &lt;nav aria-label=&quot;İçerik yolu&quot;&gt; (aria-current=&quot;page&quot;), &lt;main&gt;, &lt;aside&gt;, &lt;footer&gt; iskeleti ve seviye atlamayan başlık hiyerarşisi kuruldu.</li>
+<li class="speakable"><strong>4. Çalışan Türkçe Araç Çubuğu ve ≥44×44 px Dokunma Hedefleri (WCAG 2.5.8):</strong> A+ / A- / %100 yazı boyutu (%85–%140), Yazdır ve Bağlantıyı Kopyala butonları gerçek etkileşimli, yüksek kontrastlı ve ≥44×44 px boyutundadır.</li>
+<li class="speakable"><strong>5. Benzersiz Form ID&#x27;leri, Görünür 3px Odak ve 6.76:1 Yer Tutucu (WCAG 2.4.7, 3.3.2):</strong> 9 form alanı benzersiz bm-* ID&#x27;leriyle &lt;label for&gt; etiketlerine bağlandı; E-Posta (bm-eposta) ve footer bülteni (bulten-eposta) ayrıştırıldı; tüm alanlara 3px :focus-visible çerçevesi eklendi.</li>
+<li class="speakable"><strong>6. Klavye Erişimli &#x27;Dosya Seç&#x27; Alanı (WCAG 2.1.1):</strong> display: none yerine .sr-only + :focus-within yaklaşımıyla dosya yükleme alanı Tab ile odaklanabilir, Space/Enter ile açılabilir ve seçilen dosya adı aria-live ile anons edilir.</li>
+<li class="speakable"><strong>7. Canlı role=&quot;alert&quot; Hata Özeti ve Otomatik 1. Alana Odaklanma (WCAG 3.3.1, 4.1.3):</strong> Boş veya hatalı gönderimde üstte her hataya tıklanabilir atlama bağlantısı içeren role=&quot;alert&quot; özeti açılır ve odak otomatik olarak ilk hatalı alana (Ad) taşınır; başarılı gönderimde role=&quot;status&quot; anonsu verilir.</li>
+<li class="speakable"><strong>8. AA+/AAA Renk Kontrastı (WCAG 1.4.3):</strong> Buton/vurgu rengi #0094CF (3.42:1) yerine #00699A (6.02:1), ana lacivert #162B7B (12.42:1), yer tutucu #525C6B (6.76:1), hata #B91C1C/#FEF2F2 (5.86:1) ve başarı #166534/#F0FDF4 (6.79:1) olarak doğrulandı.</li>
+<li class="speakable">9. 320px Sıfır Yatay Taşma, Offline Konum Kartı ve Dahili &#x27;Ne Yaptık?&#x27; Modu (WCAG 1.4.10): 320px (%400) genişlikte sıfır yatay taşma ve 0 konsol hatası sağlandı; harici başlıksız iframe yerine erişilebilir offline konum kartı ve odak tuzaklı/Esc dönüşlü &#x27;Ne Yaptık?&#x27; diyaloğu eklendi.</li>
+</ul>
+<figure class="report-fig"><img src="rapor-figs/fig07_prototip_ui.png" alt="Sol görselde Kadıköy Belediyesi&#x27;nin özgün logosu, lacivert-mavi renk düzeni ve 3 sütunlu yapısıyla yeniden tasarlanan Başkana Mesaj prototipi; sağ görselde ise sayfa üzerindeki 9 erişilebilirlik iyileştirmesini numara rozetleriyle gösteren Ne Yaptık ve İşaretçileri Aç görünümü yer almaktadır." loading="lazy">
+<figcaption class="speakable">Şekil 7. Geliştirilen erişilebilir prototip: Özgün Kadıköy Belediyesi tasarım dilini koruyan genel görünüm (sol) ve sol alttan açılan dahili &#x27;Ne Yaptık? (9 Düzeltme)&#x27; / işaretçi görünümü (sağ).</figcaption></figure>
+<h3 class="speakable">7.2. Öncesi vs. Sonrası Çoklu Araç Doğrulaması (Lighthouse, WAVE, axe-core ve Canlı Test)</h3>
+<p class="speakable">Prototip geliştirildikten sonra canlı işlevsel testlerden (6/6 klavye menüsü, %140 yazı büyütme, boş/geçerli form gönderimi, 320px reflow, 0 konsol hatası) ve üç resmi otomatik araçtan geçirilmiştir. Tablo 7 ve Şekil 8–10&#x27;da görüldüğü üzere tüm metriklerde tam başarı elde edilmiş; özellikle resmi WAVE eklentisindeki 0 Hata / 0 Kontrast Hatası / 0 Uyarı ve AIM 10.0/10 skoruyla dersin referans çıtası olan YÖK Akademik (AIM 9.4/10) dahi aşılmıştır.</p>
+<p class="tbl-caption speakable">Tablo 7. Başkana Mesaj Sayfası — Mevcut Site (Öncesi) vs. Erişilebilir Prototip (Sonrası) Doğrulama Sonuçları</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">Ölçüt / Doğrulama Aracı</th><th scope="col">✕ Mevcut Site (/baskana-mesaj)</th><th scope="col">✓ Erişilebilir Prototipimiz</th><th scope="col">Sağlanan İyileşme</th></tr></thead><tbody><tr><th scope="row" class="speakable">Google Lighthouse<br>(Masaüstü &amp; Mobil)</th><td class="speakable">88 / 100 (Masaüstü &amp; Mobil)</td><td class="speakable">✓ 100 / 100 (Masaüstü &amp; Mobil;<br>0 erişilebilirlik hatası, SEO 100)</td><td class="speakable">+12 puan<br>(%100 tam puan)</td></tr><tr><th scope="row" class="speakable">WAVE Resmi Eklenti<br>(v3.3.4.0 — Tüm Sekmeler)</th><td class="speakable">✕ 22 Hata · 5 Kontrast · 13 Uyarı<br>AIM Skoru: 4.9 / 10</td><td class="speakable">✓ 0 Hata · 0 Kontrast · 0 Uyarı<br>AIM: 10.0 / 10 (19 F · 31 S · 93 ARIA)</td><td class="speakable">-22 hata, -5 kontrast,<br>+5.1 AIM (YÖK 9.4 üstü)</td></tr><tr><th scope="row" class="speakable">Deque axe-core<br>(v4.10.2 — WCAG A/AA)</th><td class="speakable">✕ 4 kural / 8 ihlal<br>(7 Serious, 1 Moderate; 46 geçen)</td><td class="speakable">✓ 0 ihlal<br>(48 geçen kural, tam temiz)</td><td class="speakable">-8 ihlal<br>(%100 temiz)</td></tr><tr><th scope="row" class="speakable">Renk Kontrastı<br>(Buton / Placeholder)</th><td class="speakable">✕ Buton #0094CF: 3.42:1<br>Placeholder #9CA3AF: 2.54:1</td><td class="speakable">✓ Buton #00699A: 6.02:1 (AA+)<br>Placeholder #525C6B: 6.76:1 (AA+)</td><td class="speakable">+2.60 ve +4.22<br>kontrast artışı</td></tr><tr><th scope="row" class="speakable">Klavye, NVDA &amp;<br>320px Reflow</th><td class="speakable">✕ 36 kapalı menü, odak yok, Dosya Seç atlanır, 7 sessiz hata, &#x27; button&#x27;</td><td class="speakable">✓ Skip-Link, 6/6 menü, 3px odak, erişilebilir Dosya Seç, role=&#x27;alert&#x27;, 0px taşma</td><td class="speakable">Tam WCAG 2.1/2.2<br>AA uyumu</td></tr></tbody></table></div>
+<figure class="report-fig"><img src="rapor-figs/fig08_lighthouse100.png" alt="Chrome DevTools Google Lighthouse raporunda prototipin Erişilebilirlik ve SEO kategorilerinde 100 üzerinden 100 tam puan aldığı ve başarısız denetim bulunmadığı gösterilmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 8. Geliştirilen prototipin Google Lighthouse erişilebilirlik doğrulaması: Masaüstü ve Mobil 100/100 (0 erişilebilirlik hatası, SEO 100).</figcaption></figure>
+<figure class="report-fig"><img src="rapor-figs/fig09_wave_before_after.png" alt="Sol panelde mevcut Kadıköy Belediyesi Başkana Mesaj sayfasının 22 hata, 5 kontrast hatası ve AIM 4.9 gösteren WAVE ekranı; sağ panelde prototipin 0 hata, 0 kontrast hatası, 0 uyarı, 19 özellik, 31 yapısal öğe, 93 ARIA ve AIM 10.0 tam puan gösteren WAVE ekranı karşılaştırılmaktadır." loading="lazy">
+<figcaption class="speakable">Şekil 9. WAVE Öncesi vs. Sonrası kanıtı: Mevcut Başkana Mesaj sayfasında 22 Hata / 5 Kontrast / AIM 4.9 (sol) iken prototipte 0 Hata / 0 Kontrast / 0 Uyarı / AIM 10.0 (sağ).</figcaption></figure>
+<figure class="report-fig"><img src="rapor-figs/fig10_oncesi_sonrasi.png" alt="Üstte dört skor kartında Lighthouse 88&#x27;den 100&#x27;e, WAVE AIM 4.9&#x27;dan 10.0&#x27;a, Deque axe-core 8 ihlalden 0&#x27;a ve renk kontrastı 3.42&#x27;den 6.02&#x27;ye yükseliş; altta dört satırlık denetim boyutu tablosu özetlenmektedir." loading="lazy">
+<figcaption class="speakable">Şekil 10. Mevcut Kadıköy Belediyesi Başkana Mesaj sayfası ile geliştirilen erişilebilir prototipin tüm denetim boyutlarında özet karşılaştırma kartı.</figcaption></figure>
+</section>
+<section id="bolum-8" aria-labelledby="bolum-8-h"><div class="sec-head"><h2 id="bolum-8-h" class="speakable">8. Sonuç ve Genel Değerlendirme</h2><button type="button" class="sec-listen-btn" data-section="bolum-8" aria-label="8. Sonuç ve Genel Değerlendirme bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<p class="speakable">Bu çalışmada Kadıköy Belediyesi kurumsal web sitesi (kadikoy.bel.tr), YÖK Akademik (akademik.yok.gov.tr) referans çıtasıyla karşılaştırmalı olarak üç otomatik araç ve dört manuel kullanıcı testiyle derinlemesine değerlendirilmiştir. Elde edilen bulgular, dijital erişilebilirlik alanında üç temel akademik çıkarımı güçlü biçimde kanıtlamaktadır:</p>
+<ul class="report-list">
+<li class="speakable"><strong>1. Otomatik Araç Skorları Tek Başına Güvenilir Değildir:</strong> Referans site YÖK Akademik&#x27;te 100/100 Lighthouse puanına rağmen 2.41:1 yer tutucu kontrastı ve 320px örtüşmesi, Kadıköy Belediyesi&#x27;nde ise 88–93 Lighthouse puanına rağmen 36 klavyeye kapalı menü bağlantısı, 23 API URL alt metni ve 7 sessiz form hatası yalnızca çapraz araç kullanımı ve manuel klavye/NVDA testiyle ortaya çıkarılabilmiştir.</li>
+<li class="speakable"><strong>2. Üçüncü Parti Eklentiler (Overlay) Temel Kod Erişilebilirliğinin Yerine Geçemez:</strong> Kadıköy Belediyesi&#x27;ndeki Accessiblee eklentisi temel HTML hatalarını düzeltmek yerine adsız butonlara sahte &#x27; button&#x27; etiketi enjekte ederek otomatik skorları yapay biçimde yükseltmiş, gerçek görme engelli deneyimini ise (&#x27;button geçiş düğmesi basılı değil&#x27;) daha da bozmuştur. Gerçek erişilebilirlik, sayfanın köşesine eklenti yerleştirmek değil temiz kaynak kod, gerçek kullanıcı testi ve kurumsal kültür inşa etmektir.</li>
+<li class="speakable"><strong>3. Kurumsal Kimlikten Ödün Vermeden %100 Erişilebilirlik Mümkündür:</strong> Geliştirilen çevrimiçi/offline Başkana Mesaj prototipi, Kadıköy Belediyesi&#x27;nin özgün görsel tasarımını koruyarak tek satır üçüncü parti eklenti olmadan Lighthouse 100/100, WAVE AIM 10.0/10 (0/0/0) ve Deque axe-core 0 ihlal düzeyine ulaşabileceğini somut olarak göstermiştir.</li>
+</ul>
+<p class="speakable">Çalışmanın Kısıtları ve Gelecek Öneriler: Denetim halka açık üç kritik sayfaya odaklanmış olup kimlik doğrulaması gerektiren e-belediye ödeme/borç sorgulama panelleri kapsam dışında bırakılmıştır. Gelecek çalışmalarda görme ve motor engelli gerçek vatandaşlarla görev tabanlı kullanılabilirlik testleri yapılması ve önerilen CMS kontrol kapılarının canlı belediye yayın akışına entegre edilmesi hedeflenebilir.</p>
+</section>
+<section id="bolum-9" aria-labelledby="bolum-9-h"><div class="sec-head"><h2 id="bolum-9-h" class="speakable">9. Kaynakça, Kullanılan Yapay Zeka Sistemleri ve Yazılan Komutlar</h2><button type="button" class="sec-listen-btn" data-section="bolum-9" aria-label="9. Kaynakça, Kullanılan Yapay Zeka Sistemleri ve Yazılan Komutlar bölümünü sesli dinle">🔊 Bölümü Dinle</button></div>
+<h3 class="speakable">9.1. Kaynakça (APA 7)</h3>
+<p class="speakable">Cumhurbaşkanlığı. (2023, 21 Haziran). Web Siteleri ve Mobil Uygulamaların Erişilebilirliği Genelgesi (2023/10). T.C. Resmî Gazete, Sayı: 32228.</p>
+<p class="speakable">Deque Systems. (2026). axe-core Accessibility Engine (v4.10.2) &amp; WCAG Rules Reference. https://www.deque.com/axe/</p>
+<p class="speakable">Engelliler Hakkında Kanun. (2005). Kanun No: 5378, Resmî Gazete, 25868. https://www.mevzuat.gov.tr/</p>
+<p class="speakable">Google Chrome Developers. (2026). Lighthouse Accessibility Audits (v13.6.0) &amp; PageSpeed Insights. https://developer.chrome.com/docs/lighthouse/accessibility/</p>
+<p class="speakable">Kadıköy Belediyesi. (2026). Kurumsal Web Sitesi — Ana Sayfa, Başkana Mesaj Formu ve BuzzFest Haber Detayı. https://www.kadikoy.bel.tr/</p>
+<p class="speakable">Microsoft. (2026). Accessibility Insights for Web — FastPass &amp; Tab Stops. https://accessibilityinsights.io/</p>
+<p class="speakable">NV Access. (2026). NVDA (NonVisual Desktop Access) Screen Reader. https://www.nvaccess.org/</p>
+<p class="speakable">W3C. (2018). Web Content Accessibility Guidelines (WCAG) 2.1. World Wide Web Consortium. https://www.w3.org/TR/WCAG21/</p>
+<p class="speakable">W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2. World Wide Web Consortium. https://www.w3.org/TR/WCAG22/</p>
+<p class="speakable">W3C WAI. (2026). ARIA Authoring Practices Guide (APG) — Disclosure, Menu &amp; Alert Patterns. https://www.w3.org/WAI/ARIA/apg/</p>
+<p class="speakable">WebAIM. (2026). WAVE Web Accessibility Evaluation Tool (v3.3.4.0) &amp; Contrast Checker. https://wave.webaim.org/</p>
+<p class="speakable">Yükseköğretim Kurulu (YÖK). (2026). YÖK Akademik Portalı (Referans İnceleme Sitesi). https://akademik.yok.gov.tr/</p>
+<h3 class="speakable">9.2. Kullanılan Yapay Zeka Sistemleri ve Yazılan Komutlar (Şeffaflık Beyanı)</h3>
+<p class="speakable">Proje boyunca yapay zeka araçları; yol haritası kurgusu, tarayıcı otomasyonu üzerinden kanıt toplama, WCAG kriter çapraz doğrulaması, erişilebilir prototip kodlaması, sunum ve rapor redaksiyonu aşamalarında yardımcı araç olarak kullanılmıştır. Tüm denetim bulguları ekip üyeleri tarafından canlı tarayıcı ve Windows NVDA üzerinde bizzat doğrulanmıştır. Kronolojik kullanım ve komut kayıtları Tablo 8&#x27;de tam şeffaflıkla sunulmuştur:</p>
+<p class="tbl-caption speakable">Tablo 8. Proje Boyunca Kullanılan Yapay Zeka Sistemleri ve Komut/Çıktı Kayıtları</p>
+<div class="tbl-wrap" role="region" tabindex="0" aria-label="Veri tablosu"><table><thead><tr><th scope="col">Tarih</th><th scope="col">Üye</th><th scope="col">Yapay Zeka / Araç</th><th scope="col">Kullanım Amacı</th><th scope="col">Yazılan Komut / Çalışma Özeti</th></tr></thead><tbody><tr><th scope="row" class="speakable">5 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Google Gemini</td><td class="speakable">Proje yol haritası ve yönetim planı taslağı</td><td class="speakable">Yönerge belgesi verilerek 9 Aralık sunumu ve 30 Aralık raporu için Google Sheets yol haritası, dikkat edilecekler, WCAG matrisi ve 5 dk sunum planı istendi.</td></tr><tr><th scope="row" class="speakable">5 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity (AI Asistan)</td><td class="speakable">Yol haritası sadeleştirme ve iş bölümü</td><td class="speakable">Tek sorumlu kuralı, koşullu biçimlendirme ve Ortak Çalışma Belgesi kurulumu yaptırıldı.</td></tr><tr><th scope="row" class="speakable">5 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity + Chrome DevTools MCP</td><td class="speakable">Referans site (YÖK Akademik) tam denetimi (S01)</td><td class="speakable">akademik.yok.gov.tr üzerinde Lighthouse (M/D), WAVE 5 sekme (Details, Order, Structure, Contrast, Styles OFF), Erişilebilirlik Menüsü, klavye, 1.75x/320px testleri ve 9 kanıt görseli toplandı.</td></tr><tr><th scope="row" class="speakable">6 Ara 2026</th><td class="speakable">Yunuscan Taşdemir</td><td class="speakable">Claude (Anthropic) + Drive/Docs</td><td class="speakable">S02 site seçimi ve S04 otomatik denetim</td><td class="speakable">&quot;Drive&#x27;daki proje dosyalarına göre 29 Mayıs dışında kurumsal bir site seç, 2 araçla denetle, bulguları raporla.&quot; Kadıköy Bld. (24/25) seçildi; 3 sayfada Lighthouse + WAVE çalıştırıldı.</td></tr><tr><th scope="row" class="speakable">6 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity + Chrome DevTools MCP</td><td class="speakable">S02–S04 kalite kontrolü ve S05 manuel denetim</td><td class="speakable">Kadıköy 3 sayfada Tab Stops, 320px reflow, fotoğraf üstü kontrast, boş form gönderimi ve ARIA ağacı testiyle 36 kapalı menü, sahte &#x27; button&#x27; etiketi ve 7 sessiz hata kanıtlandı (NVDA ile teyit edildi).</td></tr><tr><th scope="row" class="speakable">6 Ara 2026</th><td class="speakable">Yunuscan Taşdemir</td><td class="speakable">Claude (Anthropic) + Docs/Sheets</td><td class="speakable">S06 WCAG-POUR eşleştirmesi ve S07 teknik çözümler</td><td class="speakable">&quot;Şimdi de S06 ve S07&#x27;yi yap, hem sheet&#x27;e hem takip raporuna işle.&quot; 11 maddelik WCAG-POUR envanteri ve 7 maddelik kodlu teknik çözüm önerisi üretildi.</td></tr><tr><th scope="row" class="speakable">7 Ara 2026</th><td class="speakable">Esma Civil</td><td class="speakable">Google Gemini</td><td class="speakable">S08 işletmesel çözüm planı ve Slayt 6</td><td class="speakable">Kadıköy bulgularına bağlı 6 maddelik kurumsal/işletmesel çözüm yol haritası (politika, eğitim, CMS kapıları, 6 aylık denetim, beyan/SLA, ihale) ve 25 sn sunum metni oluşturuldu.</td></tr><tr><th scope="row" class="speakable">7 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity + Chrome DevTools MCP + WAVE + axe-core</td><td class="speakable">S09–S10 özgün Kadıköy erişilebilir prototipi &amp; doğrulama</td><td class="speakable">Özgün Kadıköy tasarım diliyle 9 düzeltmeli offline prototip geliştirildi; Lighthouse 100/100, WAVE 0/0/0 (AIM 10.0) ve axe-core 0 ihlal doğrulandı; 5 kanıt görseli, ZIP ve Word demo rehberi üretildi.</td></tr><tr><th scope="row" class="speakable">7 Ara 2026</th><td class="speakable">Esma Civil</td><td class="speakable">Claude (Anthropic)</td><td class="speakable">S11 sunum iskeleti yardımı</td><td class="speakable">&quot;Gereklilik ve içerikleri eke koydum; onu referans alıp erişilebilir sunum iskeleti hazırla.&quot;</td></tr><tr><th scope="row" class="speakable">7 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity + python-pptx + PowerPoint</td><td class="speakable">S11 sunum kalite denetimi ve 13 slaytlık sadeleştirme</td><td class="speakable">Slayt 3&#x27;teki yanlış WAVE görseli düzeltildi, sıkışık ekran görüntüleri 50/50 kanıt slaytlarına ayrıldı, native 2×2 KPI kartları eklendi ve 13 slayt görsel kontrolden geçirildi.</td></tr><tr><th scope="row" class="speakable">25 Ara 2026</th><td class="speakable">Ediz Kaçmaz</td><td class="speakable">Antigravity + python-docx + Word + GitHub Pages</td><td class="speakable">Final Raporu (.docx/.pdf), canlı prototip yayını &amp; sesli web raporu</td><td class="speakable">Tüm proje notları ve 25 kanıt görseli tazelenerek 9 zorunlu başlıklı PDF/UA &amp; Word Sesli Oku uyumlu Final Raporu yazıldı; prototip ve dahili Türkçe sesli okuyuculu web raporu GitHub Pages&#x27;te yayımlandı.</td></tr></tbody></table></div>
+</section>
+  </main>
+</div>
+
+<footer>
+  Dijital Erişilebilirlik ve Kapsayıcı Tasarım Final Projesi · Ediz Kaçmaz, Yunuscan Taşdemir, Esma Civil · WCAG 2.1 AA Erişilebilir Web Raporu
+</footer>
+
+<script>
+(function() {
+  "use strict";
+  const statusEl = document.getElementById("live-status");
+  function announce(msg) { statusEl.textContent = ""; setTimeout(() => statusEl.textContent = msg, 30); }
+
+  // 1. Font Scale
+  let scale = 1.0;
+  function applyScale() {
+    document.documentElement.style.setProperty("--scale", scale.toFixed(2));
+    document.getElementById("font-reset").textContent = Math.round(scale * 100) + "%";
+    announce("Yazı boyutu yüzde " + Math.round(scale * 100) + " olarak ayarlandı.");
+  }
+  document.getElementById("font-inc").addEventListener("click", () => { scale = Math.min(1.5, scale + 0.1); applyScale(); });
+  document.getElementById("font-dec").addEventListener("click", () => { scale = Math.max(0.85, scale - 0.1); applyScale(); });
+  document.getElementById("font-reset").addEventListener("click", () => { scale = 1.0; applyScale(); });
+
+  // 2. Theme, Dyslexia spacing & Reading Guide
+  const themeSel = document.getElementById("theme-select");
+  themeSel.addEventListener("change", () => {
+    document.body.classList.remove("theme-hc", "theme-dark", "theme-cream");
+    if (themeSel.value) document.body.classList.add(themeSel.value);
+    announce("Tema güncellendi.");
+  });
+  const dysBtn = document.getElementById("toggle-dyslexia");
+  dysBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("dyslexia-spacing");
+    dysBtn.setAttribute("aria-pressed", String(on));
+    announce(on ? "Geniş disleksi harf ve satır aralığı açıldı." : "Standart metin aralığına dönüldü.");
+  });
+  const guideBtn = document.getElementById("toggle-guide");
+  const guideEl = document.getElementById("reading-guide");
+  guideBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("guide-on");
+    guideBtn.setAttribute("aria-pressed", String(on));
+    announce(on ? "Okuma cetveli açıldı." : "Okuma cetveli kapatıldı.");
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (document.body.classList.contains("guide-on")) {
+      guideEl.style.top = (e.clientY - 21) + "px";
+    }
+  });
+  document.getElementById("reset-all").addEventListener("click", () => {
+    scale = 1.0; applyScale();
+    themeSel.value = ""; document.body.classList.remove("theme-hc", "theme-dark", "theme-cream", "dyslexia-spacing", "guide-on");
+    dysBtn.setAttribute("aria-pressed", "false"); guideBtn.setAttribute("aria-pressed", "false");
+    stopSpeech();
+    announce("Tüm erişilebilirlik ayarları sıfırlandı.");
+  });
+
+  // 3. Built-in Turkish Web Speech Screen Reader
+  const synth = window.speechSynthesis;
+  let queue = [];
+  let currentIdx = -1;
+  let paused = false;
+
+  function pickTurkishVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("tr")) || null;
+  }
+
+  function clearHighlight() {
+    document.querySelectorAll(".speaking-now").forEach(el => el.classList.remove("speaking-now"));
+  }
+
+  function stopSpeech() {
+    if (synth) synth.cancel();
+    clearHighlight();
+    queue = [];
+    currentIdx = -1;
+    paused = false;
+    document.getElementById("tts-pause").textContent = "⏸ Duraklat";
+  }
+
+  function speakAt(idx) {
+    if (!synth) { alert("Tarayıcınız Web Speech sesli okuma özelliğini desteklemiyor."); return; }
+    if (idx < 0 || idx >= queue.length) { stopSpeech(); announce("Sesli okuma tamamlandı."); return; }
+    currentIdx = idx;
+    clearHighlight();
+    const el = queue[idx];
+    el.classList.add("speaking-now");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const utter = new SpeechSynthesisUtterance(el.textContent.trim());
+    utter.lang = "tr-TR";
+    const trVoice = pickTurkishVoice();
+    if (trVoice) utter.voice = trVoice;
+    utter.rate = parseFloat(document.getElementById("tts-rate").value || "1");
+    utter.onend = () => { if (currentIdx === idx && !paused) speakAt(idx + 1); };
+    utter.onerror = () => { if (currentIdx === idx && !paused) speakAt(idx + 1); };
+    synth.cancel();
+    synth.speak(utter);
+  }
+
+  function startReading(container) {
+    stopSpeech();
+    queue = Array.from(container.querySelectorAll(".speakable")).filter(el => el.textContent.trim().length > 1);
+    if (queue.length > 0) {
+      announce("Türkçe sesli okuma başlatıldı.");
+      speakAt(0);
+    }
+  }
+
+  document.getElementById("tts-play").addEventListener("click", () => startReading(document.getElementById("rapor-icerik")));
+  document.getElementById("tts-stop").addEventListener("click", () => { stopSpeech(); announce("Sesli okuma durduruldu."); });
+  document.getElementById("tts-pause").addEventListener("click", () => {
+    if (!synth || currentIdx < 0) return;
+    if (!paused) {
+      synth.pause(); paused = true;
+      document.getElementById("tts-pause").textContent = "▶ Devam Et";
+      announce("Sesli okuma duraklatıldı.");
+    } else {
+      synth.resume(); paused = false;
+      document.getElementById("tts-pause").textContent = "⏸ Duraklat";
+      announce("Sesli okuma devam ediyor.");
+    }
+  });
+  document.querySelectorAll(".sec-listen-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sec = document.getElementById(btn.getAttribute("data-section"));
+      if (sec) startReading(sec);
+    });
+  });
+  window.addEventListener("beforeunload", stopSpeech);
+})();
+</script>
+</body>
+</html>
