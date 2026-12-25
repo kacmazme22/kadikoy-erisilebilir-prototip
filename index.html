@@ -418,6 +418,34 @@
     </div>
   </div>
 
+  <!-- PROTOTİP KAPSAMI DIŞI BAĞLANTI ERİŞİLEBİLİR UYARI DİYALOGU -->
+  <div id="dis-link-backdrop" class="modal-backdrop" hidden>
+    <div id="dis-link-modal" class="modal modal--notice" role="dialog" aria-modal="true" aria-labelledby="dis-link-baslik" aria-describedby="dis-link-aciklama">
+      <div class="modal__header">
+        <div>
+          <h2 id="dis-link-baslik">Prototip Kapsamı Dışındaki Sayfa</h2>
+          <p class="modal__sub">Erişilebilirlik bilgilendirmesi</p>
+        </div>
+        <button type="button" id="close-dis-link-btn" class="modal__close" aria-label="Bilgilendirme penceresini kapat">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <p id="dis-link-aciklama" class="notice-text">
+          Tıkladığınız <strong id="dis-link-hedef-ad">ilgili sayfa</strong> bağlantısı bu erişilebilir yeniden tasarım prototipinin kapsamı dışındadır.
+          Bu çalışma yalnızca <strong>Üst Navigasyon Menüsü</strong> ve <strong>Başkana Mesaj</strong> sayfası için geliştirilmiştir.
+        </p>
+        <p class="notice-sub">
+          Mevcut prototipte kalmaya devam edebilir ya da isterseniz karşılaştırma amacıyla gerçek <strong>kadikoy.bel.tr</strong> sayfasını yeni sekmede açabilirsiniz.
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" id="dis-link-kal-btn" class="btn btn--primary">Prototipte Kal (Esc)</button>
+        <a id="dis-link-git-btn" href="https://www.kadikoy.bel.tr/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Gerçek Sayfayı Yeni Sekmede Aç</a>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

@@ -418,4 +418,78 @@
       }
     }
   });
+
+  /* ------------------------------------------------------------------------
+     7. PROTOTİP KAPSAMI DIŞI BAĞLANTI ERİŞİLEBİLİR UYARI DİYALOGU
+     (Sol yan menü, üst menü, ekmek kırıntısı ve footer dış linkleri için:
+      gerçek kadikoy.bel.tr sayfasına gitmeden önce açık bildirim & tercih sunar)
+     ------------------------------------------------------------------------ */
+  const extBackdrop = document.getElementById("dis-link-backdrop");
+  const extModal = document.getElementById("dis-link-modal");
+  const extNameEl = document.getElementById("dis-link-hedef-ad");
+  const extStayBtn = document.getElementById("dis-link-kal-btn");
+  const extCloseBtn = document.getElementById("close-dis-link-btn");
+  const extGoLink = document.getElementById("dis-link-git-btn");
+  let lastExtTrigger = null;
+
+  function openExtModal(triggerEl, labelText, href) {
+    lastExtTrigger = triggerEl;
+    if (extNameEl) extNameEl.textContent = "«" + labelText + "»";
+    if (extGoLink) {
+      extGoLink.setAttribute("href", href);
+      extGoLink.setAttribute("aria-label", labelText + " gerçek sayfasını yeni sekmede aç");
+    }
+    closeAllDropdowns();
+    if (extBackdrop) extBackdrop.hidden = false;
+    announceToolbar(labelText + " bağlantısı prototip kapsamı dışındadır. Bilgilendirme penceresi açıldı.");
+    extStayBtn?.focus();
+  }
+
+  function closeExtModal() {
+    if (extBackdrop) extBackdrop.hidden = true;
+    if (lastExtTrigger && typeof lastExtTrigger.focus === "function") {
+      lastExtTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll('a[href^="https://www.kadikoy.bel.tr"], a[href^="https://ebelediye.kadikoy.bel.tr"], a[href^="https://www.cimer.gov.tr"]').forEach((link) => {
+    if (link.id === "dis-link-git-btn") return;
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const label = (link.textContent || link.getAttribute("aria-label") || "Dış Sayfa").trim();
+      openExtModal(link, label, link.getAttribute("href"));
+    });
+  });
+
+  extStayBtn?.addEventListener("click", closeExtModal);
+  extCloseBtn?.addEventListener("click", closeExtModal);
+  extGoLink?.addEventListener("click", () => {
+    setTimeout(closeExtModal, 120);
+  });
+  extBackdrop?.addEventListener("click", (e) => {
+    if (e.target === extBackdrop) closeExtModal();
+  });
+
+  extModal?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeExtModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = Array.from(
+        extModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 })();
